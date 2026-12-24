@@ -137,11 +137,31 @@ async function handleContact(request, db) {
     .bind(ip, hourAgo)
     .first();
   if ((recent?.n ?? 0) >= CONTACT_HOURLY_LIMIT) return json({ error: "rate_limited" }, 429);
+  // Platform contract: one row per message, (id "msg_" + 16 hex, path,
+  // payload JSON with name, email and message, created_at).
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  const id = "msg_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  const path = contactPath(request);
   await db
-    .prepare("INSERT INTO shipsite_contact_messages (name, email, message, ip, created_at) VALUES (?, ?, ?, ?, ?)")
-    .bind(name, email, message.slice(0, 5000), ip, new Date().toISOString())
+    .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, ip, created_at) VALUES (?, ?, ?, ?, ?)")
+    .bind(id, path, JSON.stringify({ name, email, message: message.slice(0, 5000) }), ip, new Date().toISOString())
     .run();
   return json({ ok: true });
+}
+
+// The JSON body carries no page path; take it from the Referer when it is the
+// site's own origin, else assume the contact page.
+function contactPath(request) {
+  const url = new URL(request.url);
+  try {
+    const ref = request.headers.get("Referer");
+    if (ref) {
+      const ru = new URL(ref);
+      if (ru.host === url.host && ru.pathname.startsWith("/")) return ru.pathname.slice(0, 512);
+    }
+  } catch {}
+  return "/contact/";
 }
 
 // ---- aggregate events ----------------------------------------------------

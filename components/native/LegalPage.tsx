@@ -3,7 +3,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import { renderCopy } from "@/components/native/renderCopy";
 
-export type LegalItem = { readonly title: string; readonly body: string };
+export type LegalItem = { readonly title: string; readonly body: string; readonly id?: string };
 export type LegalSection = {
   readonly id: string;
   readonly title: string;
@@ -41,7 +41,7 @@ export default function LegalPage({ content }: { readonly content: LegalContent 
             {section.items ? (
               <div className="mv-legal-items">
                 {section.items.map((item) => (
-                  <div key={item.title} className="mv-legal-item">
+                  <div key={item.title} id={item.id} className="mv-legal-item">
                     <h3>{item.title}</h3>
                     <p>{renderCopy(item.body)}</p>
                   </div>

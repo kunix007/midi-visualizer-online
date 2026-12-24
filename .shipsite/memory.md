@@ -14,10 +14,10 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-24 · Free-first launch: no sign-in or checkout UI anywhere; the plan's declared auth/pay /api routes stay implemented in worker.mjs and answer not-connected until the owner adds GOOGLE_*/PAYMENT_* keys (check_site_setup S1). — why: The site sells nothing yet (owner has added no keys, no products exist) and QA requires no checkout control when payment keys are absent; keep the routes wired so selling and sign-in turn on when the keys land. (from run_3546521e-808)
 
 ## Open issues
-_(none yet)_
+- 2026-12-24 · midi-stage's plan acceptance fixture (tool-specs.json, both cases) is a 0-note MIDI, so verify_live's "platform sample correction needed: no verified positive upload for a short piano midi" line is a platform fixture gap — why: The fixture decodes to header + time-signature meta events with no note events; QA's own validator rejects no-note MIDI ("is a MIDI file with no note in it"); propose_sample_amendment refuses file inputs; the site renders real 2613-note files fine and passes e (from run_3546521e-808)
 
 ## Lessons
 - 2026-12-24 · 首页舞台的音符条必须落在键盘上方，节拍、调性、时长和轨道数独占一行，不能被音符盖住。 — why: 渲染实测下落音符盖住了 120 BPM、C major 和 1 track。 (from run_f2eb34e9-c4c-design)

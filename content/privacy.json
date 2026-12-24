@@ -11,6 +11,7 @@
       "body": "This site processes the following categories of data: what a visitor gives the tool (files, text, selections), which stays in the visitor's own browser; account data, when a visitor signs in (an email address); payment records, held by the payment provider; and aggregate site events, which carry no identifiers.",
       "items": [
         {
+          "id": "your-files",
           "title": "Your files",
           "body": "MIDI files you open are parsed and played inside your browser. They are never sent to a server and never stored by this site."
         },
@@ -23,6 +24,16 @@
           "body": "Payments are handled by the payment provider. This site keeps a record of which plan an account holds, not card numbers."
         }
       ]
+    },
+    {
+      "id": "processors",
+      "title": "Processors",
+      "body": "The data this site touches is handled by: your own browser, which parses and plays the files you open; this site's hosting and its contact-form storage; the sign-in provider, which processes the email address you sign in with; and the hosted payment provider, which processes payment details. This site uses no advertising or tracking processors and never sells data."
+    },
+    {
+      "id": "retention",
+      "title": "Retention",
+      "body": "What you give the tool is kept only for the request and not stored after it, unless you save it yourself. An account email is kept while the account is open and deleted on request. Payment details are held by the payment provider, never by this site. Aggregate site events carry no identifiers. Messages sent through the contact form are kept only so the operator can answer them."
     },
     {
       "id": "cookies",
