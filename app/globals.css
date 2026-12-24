@@ -715,6 +715,20 @@ button {
   margin: 2px 0 0;
 }
 
+/* Demo and its licence sit below the tool frame, not inside it: the first
+   screen keeps one main path (choose a file, play), P19. */
+.mv-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 10px 0 0;
+}
+
+.mv-demo-row .mv-credit {
+  margin: 0;
+}
+
 /* ---------------------------------------------------------------- page sections */
 
 .mv-card {

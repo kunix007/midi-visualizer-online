@@ -593,6 +593,7 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
     : [];
 
   return (
+    <>
     <section
       className="mv-frame"
       data-capability="midi-stage"
@@ -629,9 +630,6 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
         <div className="mv-drop-actions">
           <button type="button" className="mv-btn" onClick={onPick}>
             {ui.chooseFile}
-          </button>
-          <button type="button" className="mv-demo" data-shipsite-sample data-shipsite-example onClick={loadDemo}>
-            {ui.loadDemo}
           </button>
         </div>
         <input
@@ -809,12 +807,19 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
         </div>
       </details>
 
+    </section>
+
+    <div className="mv-demo-row">
+      <button type="button" className="mv-demo" data-shipsite-sample data-shipsite-example onClick={loadDemo}>
+        {ui.loadDemo}
+      </button>
       {demo ? (
         <p className="mv-credit" data-shipsite-example-credit>
           {ui.demoCredit}{" "}
           <a href="https://www.mutopiaproject.org/" rel="noopener noreferrer">mutopiaproject.org</a>
         </p>
       ) : null}
-    </section>
+    </div>
+    </>
   );
 }

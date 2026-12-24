@@ -70,7 +70,7 @@
     },
     {
       "question": "What counts as an export?",
-      "answer": "One recorded video file of the visualization, up to 20 minutes long. The Creator plan includes 60 of these per month."
+      "answer": "One recorded video file of the visualization, up to 20 minutes long — the plan's monthly allowance is set out above."
     },
     {
       "question": "Do unused exports roll over?",
@@ -86,7 +86,7 @@
     },
     {
       "question": "How does this compare with paid piano visualizer software?",
-      "answer": "The main difference above is export price and installation: SeeMusic PRO costs $9.99 a month as a desktop app (as of 24 Dec 2026), while Creator runs in your browser. This site is independent and not affiliated with SeeMusic."
+      "answer": "The main difference is installation: SeeMusic PRO is a desktop app priced separately (as of 24 Dec 2026), while Creator runs in your browser. This site is independent and not affiliated with SeeMusic."
     }
   ],
   "schema": {
@@ -108,7 +108,7 @@
             "name": "What counts as an export?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "One recorded video file of the visualization, up to 20 minutes long; the Creator plan includes 60 per month."
+              "text": "One recorded video file of the visualization, up to 20 minutes long."
             }
           }
         ]
