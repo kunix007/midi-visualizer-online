@@ -26,7 +26,7 @@
         },
         {
           "title": "Creator yearly — same plan, two months free",
-          "body": "$4.17 a month, billed $50 yearly. Save 17% against monthly billing. Same 60 exports a month, up to 20 minutes each."
+          "body": "$4.17 a month, billed $50 yearly. Save 17% against monthly billing."
         }
       ]
     },
@@ -74,7 +74,7 @@
     },
     {
       "question": "Do unused exports roll over?",
-      "answer": "No. The 60 monthly exports reset at the start of each billing period and unused ones do not carry over."
+      "answer": "No. Unused exports reset at the start of each billing period and do not carry over."
     },
     {
       "question": "What about tax?",
@@ -86,7 +86,7 @@
     },
     {
       "question": "How does this compare with paid piano visualizer software?",
-      "answer": "The main difference above is export price and installation: SeeMusic PRO costs $9.99 a month as a desktop app (as of 24 Dec 2026), while Creator runs in your browser at $5 a month. This site is independent and not affiliated with SeeMusic."
+      "answer": "The main difference above is export price and installation: SeeMusic PRO costs $9.99 a month as a desktop app (as of 24 Dec 2026), while Creator runs in your browser. This site is independent and not affiliated with SeeMusic."
     }
   ],
   "schema": {

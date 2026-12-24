@@ -2,6 +2,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import { renderCopy } from "@/components/native/renderCopy";
+import { Faq } from "@/components/Layout";
 import raw from "@/content/pricing.json";
 
 type TableRow = { readonly cells: readonly string[]; readonly sourceUrl?: string };
@@ -128,14 +129,12 @@ export default function PricingPage() {
               <section key={section.id} id={section.id}>
                 <h2>{section.title}</h2>
                 <p>{renderCopy(section.body)}</p>
-                <div className="mv-faq">
-                  {content.faq.map((entry) => (
-                    <details key={entry.question}>
-                      <summary>{entry.question}</summary>
-                      <p>{renderCopy(entry.answer)}</p>
-                    </details>
-                  ))}
-                </div>
+                <Faq
+                  items={content.faq.map((entry) => ({
+                    question: entry.question,
+                    answer: renderCopy(entry.answer),
+                  }))}
+                />
               </section>
             );
           }

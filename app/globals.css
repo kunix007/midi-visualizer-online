@@ -869,7 +869,7 @@ button {
 }
 
 .mv-page h1 {
-  font-size: clamp(28px, 3.4vw, 38px);
+  font-size: var(--text-display, 44px);
   margin: 0;
 }
 
@@ -984,7 +984,7 @@ button {
 .mv-plan {
   background: var(--surface);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -998,6 +998,8 @@ button {
 .mv-plan p {
   margin: 0;
   color: var(--text-muted);
+  /* Card columns are ~361px; 14px type keeps a ~46-character line (45-75) instead of a squeezed ~36 at 17px. */
+  font-size: 14px;
 }
 
 .mv-plan-featured {
@@ -1060,54 +1062,6 @@ button {
   font-family: var(--font-text);
   font-weight: 400;
   font-size: 13px;
-}
-
-.mv-faq {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.mv-faq details {
-  background: var(--surface);
-  border-radius: var(--radius-control);
-}
-
-.mv-faq summary {
-  cursor: pointer;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  font-weight: 700;
-  list-style: none;
-}
-
-.mv-faq summary::-webkit-details-marker {
-  display: none;
-}
-
-.mv-faq summary::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg);
-  transition: transform 0.15s ease;
-  flex-shrink: 0;
-}
-
-.mv-faq details[open] summary::before {
-  transform: rotate(45deg);
-}
-
-.mv-faq details > p {
-  margin: 0;
-  padding: 0 14px 12px 32px;
-  color: var(--text-muted);
-  max-width: 75ch;
 }
 
 /* contact */

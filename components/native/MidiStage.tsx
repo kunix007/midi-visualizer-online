@@ -702,42 +702,6 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
         ) : null}
       </div>
 
-      <div className="mv-settings">
-        <label className="mv-field" htmlFor="mv-speed">
-          <span className="mv-field-label">{ui.speedLabel}</span>
-          <input
-            id="mv-speed"
-            type="number"
-            data-tool-input="speed"
-            min={0.25}
-            max={2}
-            step={0.05}
-            value={speed}
-            onChange={(e) => setSpeedValue(e.target.value)}
-          />
-        </label>
-        <label className="mv-field" htmlFor="mv-volume">
-          <span className="mv-field-label">{ui.volumeLabel}</span>
-          <input
-            id="mv-volume"
-            type="number"
-            data-tool-input="volume"
-            min={0}
-            max={1}
-            step={0.05}
-            value={volume}
-            onChange={(e) => setVolumeValue(e.target.value)}
-          />
-        </label>
-        <label className="mv-field" htmlFor="mv-loop">
-          <span className="mv-field-label">{ui.loopLabel}</span>
-          <select id="mv-loop" data-tool-input="loop" value={loop} onChange={(e) => setLoopValue(e.target.value === "on" ? "on" : "off")}>
-            <option value="off">{ui.loopOnce}</option>
-            <option value="on">{ui.loopOn}</option>
-          </select>
-        </label>
-      </div>
-
       {ready && parsed ? (
         <ul className="mv-tracks">
           {parsed.tracks.map((t, i) => {
@@ -780,6 +744,41 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
       <details className="mv-more">
         <summary>{ui.moreOptions}</summary>
         <div className="mv-more-grid">
+          <div className="mv-settings">
+            <label className="mv-field" htmlFor="mv-speed">
+              <span className="mv-field-label">{ui.speedLabel}</span>
+              <input
+                id="mv-speed"
+                type="number"
+                data-tool-input="speed"
+                min={0.25}
+                max={2}
+                step={0.05}
+                value={speed}
+                onChange={(e) => setSpeedValue(e.target.value)}
+              />
+            </label>
+            <label className="mv-field" htmlFor="mv-volume">
+              <span className="mv-field-label">{ui.volumeLabel}</span>
+              <input
+                id="mv-volume"
+                type="number"
+                data-tool-input="volume"
+                min={0}
+                max={1}
+                step={0.05}
+                value={volume}
+                onChange={(e) => setVolumeValue(e.target.value)}
+              />
+            </label>
+            <label className="mv-field" htmlFor="mv-loop">
+              <span className="mv-field-label">{ui.loopLabel}</span>
+              <select id="mv-loop" data-tool-input="loop" value={loop} onChange={(e) => setLoopValue(e.target.value === "on" ? "on" : "off")}>
+                <option value="off">{ui.loopOnce}</option>
+                <option value="on">{ui.loopOn}</option>
+              </select>
+            </label>
+          </div>
           <fieldset>
             <legend>{ui.paletteLabel}</legend>
             {(["amber", "teal", "cream"] as const).map((p) => (
