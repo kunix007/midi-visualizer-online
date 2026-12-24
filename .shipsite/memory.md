@@ -20,4 +20,5 @@ _(none yet)_
 - 2026-12-24 · midi-stage's plan acceptance fixture (tool-specs.json, both cases) is a 0-note MIDI, so verify_live's "platform sample correction needed: no verified positive upload for a short piano midi" line is a platform fixture gap — why: The fixture decodes to header + time-signature meta events with no note events; QA's own validator rejects no-note MIDI ("is a MIDI file with no note in it"); propose_sample_amendment refuses file inputs; the site renders real 2613-note files fine and passes e (from run_3546521e-808)
 
 ## Lessons
+- 2026-12-24 · 首页空态不要把舞台藏起来：投放区撑满舞台卡，四个事实只在有文件后出现，并且独占键盘上方一行。 — why: 上一版空态把舞台藏起来，首屏只剩一块小投放区；渲染实测音符盖住过 120 BPM 那一行。 (from run_782c2571-c7e-design)
 - 2026-12-24 · 首页舞台的音符条必须落在键盘上方，节拍、调性、时长和轨道数独占一行，不能被音符盖住。 — why: 渲染实测下落音符盖住了 120 BPM、C major 和 1 track。 (from run_f2eb34e9-c4c-design)

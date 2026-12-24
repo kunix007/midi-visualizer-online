@@ -1,36 +1,48 @@
 {
   "title": "Contact – MIDI Visualizer Online",
-  "description": "Write to the site through the message form: a file that will not open, a result that looks wrong, a billing or privacy question.",
+  "description": "Write to MIDI Visualizer Online about a result that looks wrong, a missing feature, a billing question or a privacy request.",
   "h1": "Contact",
-  "heroText": "The message form below is the way to reach this site. Write in English or any language you like; the owner reads every message.",
+  "heroText": "The form below reaches the site's owner directly. Tell us what you need and include the details listed for your kind of message, so we can answer without a round of follow-up questions.",
   "ctas": [
     {
-      "label": "Write to us below",
+      "label": "Contact support",
       "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "write-about",
       "title": "What to write about",
-      "body": "Anything about the tool or your account. Each message needs a little context so it can be acted on.",
+      "body": "One section per kind of message, with what to include.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Describe the input and the result you expected — for example, a tempo shown differently than your file's own display."
+          "body": "A tempo, key or track reading that seems off, or an export that failed. Include the MIDI file (or where it came from), the settings you used, and what you expected instead."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Something you expected the visualizer or the exports to do. Say what you were trying to get done, not just the control you looked for."
+        },
+        {
+          "title": "Billing and refunds",
+          "body": "A question about the Creator plan or the Export Pack, a cancelled charge, or a refund request. Include the date and amount of the purchase and the email address you paid with."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "A request to delete your account or the messages you sent us. Include the email address on the account so we can find it."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help",
-      "title": "What we cannot help with",
-      "body": "This site has no customer support that goes beyond its own pages. We cannot recover files you did not save, produce sheet music or MIDI files for you, or help with third-party software such as Synthesia or SeeMusic."
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "We cannot license MIDI files to you, settle copyright questions about the songs inside them, or support other visualizers and player apps. For those, ask the file's source or the other product's support."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact"
+    "@type": "ContactPage",
+    "name": "Contact – MIDI Visualizer Online"
   }
 }

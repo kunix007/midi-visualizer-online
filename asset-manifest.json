@@ -1,6 +1,9 @@
 {
   "available": [
-    "/images/entities/row-length.svg"
+    "/images/entities/creator-monthly.svg",
+    "/images/entities/creator-yearly.svg",
+    "/images/entities/export-pack.svg",
+    "/images/entities/free-tier.svg"
   ],
   "missing": []
 }

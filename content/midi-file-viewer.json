@@ -1,0 +1,120 @@
+{
+  "title": "MIDI File Viewer Online – Tracks, Notes & Tempo",
+  "description": "Open any MIDI file online and read its tempo, key, duration and track count in your browser. No upload, no sign-up — then watch it play on the homepage tool.",
+  "h1": "MIDI File Viewer Online",
+  "heroText": "This MIDI viewer opens a .mid file in your browser and tells you what is inside: tempo, key, duration, track count and the notes of each track. Nothing is uploaded, and there is no sign-up. When you want to hear it, the same file plays as falling piano notes in the visualizer on the homepage.",
+  "ctas": [
+    {
+      "label": "Open a MIDI file",
+      "href": "/midi-file-viewer/",
+      "primary": true
+    },
+    {
+      "label": "Play it in the visualizer",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "file-inspector",
+      "title": "What the viewer reads out",
+      "body": "A MIDI file stores instructions, not sound: which note starts when, on which channel, how hard it is struck. The viewer parses those instructions and shows the file's facts, so you know what you have before you play it.",
+      "items": [
+        {
+          "title": "Tempo and key",
+          "body": "The file's tempo and the key it declares, so you know if it fits your project or practice plan."
+        },
+        {
+          "title": "Duration and track count",
+          "body": "Total playing time and how many tracks the file carries — one track per hand or instrument in a typical arrangement."
+        },
+        {
+          "title": "Note tracks",
+          "body": "Each track's notes listed separately, so you can see which channel carries the melody and which the accompaniment."
+        },
+        {
+          "title": "File health",
+          "body": "Files that fail to parse usually have an unusual format or are corrupted. The viewer tells you instead of failing silently."
+        }
+      ]
+    },
+    {
+      "id": "how-to-inspect",
+      "title": "How to inspect a file",
+      "body": "Three steps, and everything stays on your device.",
+      "steps": [
+        {
+          "title": "Drop the file in",
+          "body": "Drag your .mid file onto the page, or browse for it. Reading starts immediately and needs no account."
+        },
+        {
+          "title": "Read the summary",
+          "body": "Tempo, key, duration and track count appear first. Expand a track to see its notes as they sit in the file."
+        },
+        {
+          "title": "Decide what next",
+          "body": "Keep the file, or send it to the visualizer to watch the falling-notes playback with sound."
+        }
+      ]
+    },
+    {
+      "id": "viewer-vs-visualizer",
+      "title": "Viewer or visualizer?",
+      "body": "Both tools read the same file in the same browser. The viewer answers what is in the file — facts you read. The visualizer answers how it sounds and looks — falling notes on a piano keyboard with playback controls. If your job is choosing or checking a file, start here; if it is watching or recording, [the homepage tool](/) is the one, and questions about either go to [contact](/contact/)."
+    },
+    {
+      "id": "faq",
+      "title": "Questions about viewing MIDI files",
+      "body": "The questions this page's visitors ask most."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I export a video from here?",
+      "answer": "No — this page reads files. Recording the animation to a WebM video happens in the visualizer and is part of the paid plans, with exports counted against your plan's allowance. Watching and playing on both pages is free and needs no account."
+    },
+    {
+      "question": "Does a big MIDI file slow my browser down?",
+      "answer": "Very large files — thousands of notes or dozens of tracks — take longer to parse and animate on older machines, because all of it runs on your device. If playback stutters, close other tabs first. The site's servers never limit your file size, since the file is never uploaded."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MIDI File Viewer Online",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "Open any MIDI file online and read its tempo, key, duration and track count in your browser. No upload, no sign-up.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I export a video from here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No — recording the animation to a WebM video happens in the visualizer and is part of the paid plans. Watching and playing is free and needs no account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a big MIDI file slow my browser down?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Very large files take longer to parse and animate on older machines, because all of it runs on your device. The site's servers never limit your file size, since the file is never uploaded."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

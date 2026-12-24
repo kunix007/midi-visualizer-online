@@ -1,114 +1,200 @@
 {
-  "title": "Pricing – MIDI Visualizer Video Export & Plans – MIDI Visualizer Online",
-  "description": "Watch and play free. The Creator plan, $5 a month or $50 a year, adds watermark-free video export: 60 exports a month, up to 20 minutes each. Cancel anytime.",
+  "title": "MIDI Visualizer Online Pricing – Export Plans from $6",
+  "description": "Watch falling piano notes free in your browser. Export WebM video with the Creator plan or a one-time Export Pack. Prices, limits and cancellation.",
   "h1": "MIDI Visualizer Online pricing",
-  "heroText": "Watching and playing MIDI files is free for everyone, with no account. The Creator plan is for people who take the picture further: it sells recorded, watermark-free video export for use in your own videos.",
-  "ctas": [
-    {
-      "label": "Start using the free tool",
-      "href": "/",
-      "primary": false
-    }
-  ],
+  "heroText": "Every plan below is for the same tool: drop in a MIDI file, watch the falling notes and piano keyboard, then export the visualization as a video when you need one. The visualization itself is free and needs no sign-up; only exporting video is part of a plan.",
+  "ctas": [],
   "sections": [
     {
-      "id": "plans",
-      "title": "Plans",
-      "body": "One free tier, one paid plan, billed monthly or yearly.",
+      "id": "intro",
+      "title": "Plans for every kind of visit",
+      "body": "The plans are for two kinds of visitors: people who want the visualizer as a free player, and creators who turn MIDI files into videos for YouTube, lessons or social posts. Pick the size that matches how often you export.",
       "items": [
         {
-          "title": "Free — for watching and listening",
-          "body": "$0. The full visualizer: falling notes, piano keyboard and spectrum, seek, speed, volume, loop and per-track mute and solo. No sign-up needed."
+          "title": "Free",
+          "body": "Use the full visualizer at $0: falling notes, piano keyboard, spectrum, playback speed, loop and per-track mute/solo. No account needed. Exports: 0."
         },
         {
-          "title": "Creator — for people who export video",
-          "body": "$5 a month. Adds recorded, watermark-free video export of the visualization: 60 exports per month, each up to 20 minutes. Cancel anytime."
+          "title": "Creator – monthly",
+          "body": "$9 a month. 60 video exports per month, each up to 20 minutes, at 1080p. Cancels anytime."
         },
         {
-          "title": "Creator yearly — same plan, two months free",
-          "body": "$4.17 a month, billed $50 yearly. Save 17% against monthly billing."
+          "title": "Creator – yearly",
+          "body": "Same plan at $7.50 a month, billed $90 yearly. Save 17% against paying monthly. 60 exports per month, up to 20 minutes, 1080p."
+        },
+        {
+          "title": "Export Pack",
+          "body": "$6 once. 10 exports total, each up to 20 minutes at 1080p. The exports never expire, and nothing renews."
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "What each plan includes",
+      "body": "Each card states what you pay today and exactly what it unlocks.",
+      "items": [
+        {
+          "title": "Free – $0",
+          "body": "Full playback of the falling-notes visualization in your browser. Tempo, key, duration and track count shown for every file. Video exports: none."
+        },
+        {
+          "title": "Creator, $9 a month",
+          "body": "60 WebM video exports a month, 20 minutes maximum per export, rendered at 1080p in your own browser with no upload. Renews monthly; cancel anytime."
+        },
+        {
+          "title": "Creator yearly, $7.50 a month",
+          "body": "Billed $90 once a year. The same 60 monthly exports, 20-minute maximum and 1080p resolution as the monthly plan."
+        },
+        {
+          "title": "Export Pack, $6 once",
+          "body": "A one-time purchase: 10 exports, 20 minutes each at 1080p. No subscription, no renewal, and unused exports stay available."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What differs between the plans",
-      "body": "Only export differs; the visualizer itself is the same on both.",
+      "title": "Creator monthly, yearly or Export Pack",
+      "body": "The rows below are the only differences between the paid options.",
       "table": {
-        "caption": "Free and Creator side by side, with SeeMusic PRO for reference",
+        "caption": "Export plans compared",
         "columns": [
-          "Free",
-          "Creator",
-          "SeeMusic PRO (desktop app)"
+          "Plan",
+          "You pay",
+          "Exports",
+          "Max length per export",
+          "Resolution",
+          "Renews?"
         ],
         "rows": [
           {
             "cells": [
-              "Max length per export",
-              "—",
-              "20 minutes"
+              "Creator monthly",
+              "$9/month",
+              "60 per month",
+              "20 minutes",
+              "1080p",
+              "Yes, cancel anytime"
             ],
-            "status": "unconfirmed",
-            "recordKey": "row-length",
-            "observedAt": "2026-12-24",
-            "sourceUrl": "https://seemusicapp.com/pricing"
+            "status": "working",
+            "recordKey": "creator-monthly",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Creator yearly",
+              "$90/year ($7.50/mo)",
+              "60 per month",
+              "20 minutes",
+              "1080p",
+              "Yes, cancel anytime"
+            ],
+            "status": "working",
+            "recordKey": "creator-yearly",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Export Pack",
+              "$6 once",
+              "10 in total",
+              "20 minutes",
+              "1080p",
+              "No, never expires"
+            ],
+            "status": "working",
+            "recordKey": "export-pack",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Free",
+              "$0",
+              "0",
+              "–",
+              "–",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "free-tier",
+            "observedAt": "2026-12-24"
           }
         ],
         "lastCheckedAt": "2026-12-24"
       }
     },
     {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "Short answers about paying and cancelling."
+      "id": "trust",
+      "title": "Trust",
+      "body": "Payments are processed by Stripe with verified payment methods. Card details never reach this site."
     }
   ],
   "faq": [
     {
-      "question": "Can I cancel Creator?",
-      "answer": "Yes, anytime. You keep the paid features until the end of the period you have paid for, and nothing bills after that."
+      "question": "When do my exports reset?",
+      "answer": "On the Creator plan your 60 monthly exports reset at the start of each billing cycle. The Export Pack works differently: its 10 exports are a fixed total that never expires, so unused ones stay available for as long as you keep the account."
     },
     {
-      "question": "What counts as an export?",
-      "answer": "One recorded video file of the visualization, up to 20 minutes long — the plan's monthly allowance is set out above."
-    },
-    {
-      "question": "Do unused exports roll over?",
-      "answer": "No. Unused exports reset at the start of each billing period and do not carry over."
-    },
-    {
-      "question": "What about tax?",
-      "answer": "The hosted checkout shows any tax that applies to your country before you pay. The price on this page is before tax."
+      "question": "What happens when I cancel?",
+      "answer": "You can cancel Creator at any time. The plan stays active until the end of the period you have already paid for, and you keep exporting until that date. Nothing is charged after that. See [Refunds & Cancellation](/refund/) for the details."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "If the Creator plan is not working as described on this page, write to us through the contact form. Eligibility, process and timing are set out on the refund policy page."
+      "answer": "If a purchase did not work the way this page describes, write to us through the form on the [contact page](/contact/) with the date of the purchase and what went wrong, and we will refund it. Details are on the refunds page."
     },
     {
-      "question": "How does this compare with paid piano visualizer software?",
-      "answer": "The main difference is installation: SeeMusic PRO is a desktop app priced separately (as of 24 Dec 2026), while Creator runs in your browser. This site is independent and not affiliated with SeeMusic."
+      "question": "Do I need an account to use the visualizer?",
+      "answer": "No. Watching the falling-notes visualization, changing playback speed, muting note tracks and using the keyboard shortcuts all work without any sign-up. An account is only needed when you buy exports."
+    },
+    {
+      "question": "What format do exports come in?",
+      "answer": "A WebM video file, rendered entirely in your own browser from the visualization canvas. The file downloads straight to your device; your MIDI file is never uploaded anywhere."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "MIDI Visualizer Online",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I cancel Creator?",
+            "name": "When do my exports reset?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, anytime. You keep the paid features until the end of the period you have paid for."
+              "text": "On the Creator plan your 60 monthly exports reset at the start of each billing cycle. The Export Pack works differently: its 10 exports are a fixed total that never expires."
             }
           },
           {
             "@type": "Question",
-            "name": "What counts as an export?",
+            "name": "What happens when I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "One recorded video file of the visualization, up to 20 minutes long."
+              "text": "You can cancel Creator at any time. The plan stays active until the end of the period you have already paid for, and nothing is charged after that."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If a purchase did not work the way the pricing page describes, write through the contact form with the purchase date and what went wrong, and we will refund it."
             }
           }
         ]

@@ -3,4 +3,4 @@
 // The page's geometry is the platform's layout kit (app/frame.css); the site's
 // look is this recipe and the styles its engineer writes. Rules that fetch,
 // execute or cover the page are not allowed in it.
-export const recipeStyles: string = ":root{--background:#0c1220;--surface:#161e30;--text:#f4f1ea;--accent:#e8a23a;--secondary:#8fd0c6;--on-accent:#1a1204;--line:#2a3550;--radius:10px}html,body{background:var(--background);color:var(--text);font-family:Figtree,system-ui,sans-serif}h1,h2,h3{font-family:Syne,system-ui,sans-serif;font-weight:650;letter-spacing:0}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:8px;min-height:48px}.ss-primary[aria-disabled=true]{opacity:.55}";
+export const recipeStyles: string = ":root{--background:#0e1a33;--surface:#162544;--text:#f4f1ea;--accent:#e8c56b;--secondary:#7fd0c8;--on-accent:#1a1408;--line:#2c4068;--radius:10px}html,body{background:var(--background);color:var(--text)}";

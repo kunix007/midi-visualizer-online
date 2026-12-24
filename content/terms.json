@@ -1,39 +1,39 @@
 {
   "title": "Terms of Service – MIDI Visualizer Online",
-  "description": "The rules for using MIDI Visualizer Online: acceptable use, warranty boundary, liability, termination, and independence from the brands it names.",
-  "h1": "Terms of service",
-  "heroText": "Plain terms for using this site and buying the Creator plan.",
+  "description": "The terms for using MIDI Visualizer Online: the free visualizer, paid export plans, acceptable use and your rights to your files.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover the free visualizer and the paid export plans. What each plan costs and includes is stated on the pricing page, which these terms link to rather than repeat.",
   "ctas": [],
   "sections": [
     {
-      "id": "use",
+      "id": "service",
+      "title": "What the service does",
+      "body": "MIDI Visualizer Online reads the .mid files you choose, shows their note tracks, tempo and key, and plays a falling-notes visualization in your browser. Paid plans add video exports, with the monthly quota, maximum length and resolution shown on the pricing page."
+    },
+    {
+      "id": "your-files",
+      "title": "Your files and exports are yours",
+      "body": "You keep all rights to the MIDI files you open and the videos you export. We claim no license over them. You are responsible for having the rights to the music in the files you use, especially in anything you publish."
+    },
+    {
+      "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the tool on files you have the right to use. Do not upload unlawful material, try to break the site's payment or sign-in systems, or resell the service as your own."
+      "body": "Do not use the service to infringe anyone's rights, to upload malicious files, or to attempt to break its payment or quota controls."
     },
     {
-      "id": "warranty",
-      "title": "Warranty boundary",
-      "body": "The site is provided as it is. We do not promise it will open every MIDI file, export without errors, or fit any particular purpose. Nothing here is a guarantee of results."
+      "id": "as-is",
+      "title": "No warranty",
+      "body": "The service is provided as it is, without a promise that every file or export will work on every browser. If something breaks, tell us through the contact form and we will try to fix it."
     },
     {
-      "id": "liability",
-      "title": "Liability",
-      "body": "To the fullest extent the law allows, the site's owner is not liable for indirect or consequential loss arising from your use of the site. Liability for direct loss is limited to what you paid the site in the twelve months before the claim."
-    },
-    {
-      "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site and cancel Creator at any time. We can suspend accounts that break these terms; on cancellation you keep paid features until the end of the paid period."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Independence",
-      "body": "This site is independent and not affiliated with, endorsed by, or sponsored by the brands it names — including SeeMusic, Synthesia, Midiano and BitMidi. Product names are used to describe the market, not to claim association."
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "If these terms or the plans change, the change applies from the moment it is published here. A plan you have already paid for keeps the quota and features it had when you bought it until that billing period ends."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Service"
+    "name": "Terms of Service – MIDI Visualizer Online"
   }
 }

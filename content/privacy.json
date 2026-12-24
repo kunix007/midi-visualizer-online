@@ -1,55 +1,34 @@
 {
   "title": "Privacy Policy — MIDI Visualizer Online",
-  "description": "Privacy Policy for MIDI Visualizer Online: data practices, commitments, and how to reach the operator.",
+  "description": "How MIDI Visualizer Online handles your MIDI files, exports, form messages and browser data.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for MIDI Visualizer Online. Practices change only after this page is updated.",
+  "heroText": "This site is built to need as little of your data as possible. Here is exactly what happens to what you give it.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: what a visitor gives the tool (files, text, selections), which stays in the visitor's own browser; account data, when a visitor signs in (an email address); payment records, held by the payment provider; and aggregate site events, which carry no identifiers.",
-      "items": [
-        {
-          "id": "your-files",
-          "title": "Your files",
-          "body": "MIDI files you open are parsed and played inside your browser. They are never sent to a server and never stored by this site."
-        },
-        {
-          "title": "Account email",
-          "body": "If you sign in, this site stores the email address your sign-in provider returns, so the site can recognise your plan. You can ask for it to be deleted through the contact form."
-        },
-        {
-          "title": "Payment records",
-          "body": "Payments are handled by the payment provider. This site keeps a record of which plan an account holds, not card numbers."
-        }
-      ]
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the file's size and duration) to keep the free tool honest, and the summary holds no file name and cannot be linked back to you. Your MIDI file itself is parsed, played and exported entirely in your browser and never leaves your device."
     },
     {
-      "id": "processors",
-      "title": "Processors",
-      "body": "The data this site touches is handled by: your own browser, which parses and plays the files you open; this site's hosting and its contact-form storage; the sign-in provider, which processes the email address you sign in with; and the hosted payment provider, which processes payment details. This site uses no advertising or tracking processors and never sells data."
+      "id": "messages",
+      "title": "Messages you send us",
+      "body": "When you write through the contact form, the site's backend keeps your message and your email address so the owner can read and reply to it. We keep messages only as long as needed to handle them."
     },
     {
-      "id": "retention",
-      "title": "Retention",
-      "body": "What you give the tool is kept only for the request and not stored after it, unless you save it yourself. An account email is kept while the account is open and deleted on request. Payment details are held by the payment provider, never by this site. Aggregate site events carry no identifiers. Messages sent through the contact form are kept only so the operator can answer them."
+      "id": "accounts",
+      "title": "Accounts and payments",
+      "body": "The free visualizer needs no sign-up. If you buy a plan, our payment processor Stripe handles your card details and never shares them with this site. We see only the purchase record needed to give you your exports."
     },
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "Only the cookies sign-in and checkout need. No advertising or tracking cookies. To withdraw consent, clear this site's cookies in your browser."
-    },
-    {
-      "id": "rights",
-      "title": "Your rights and contact",
-      "body": "You can ask what we hold about you, ask for a correction or deletion, or raise a concern through the contact form. Where your home law gives you stronger rights, it applies."
+      "id": "local",
+      "title": "What stays in your browser",
+      "body": "Small preferences, such as your playback speed or a keyboard shortcut you changed, are stored locally on your device and are not sent anywhere. Clearing your browser storage removes them."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-24"
+    "name": "Privacy Policy"
   }
 }

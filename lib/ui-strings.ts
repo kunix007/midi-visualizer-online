@@ -44,8 +44,15 @@ export type UiStrings = {
   playCta: string;
   pauseCta: string;
   seekLabel: string;
-  saveFrame: string;
-  saveFrameHint: string;
+  resolutionLabel: string;
+  resolution360: string;
+  resolution720: string;
+  resolution1080: string;
+  lengthFull: string;
+  length15: string;
+  length30: string;
+  length60: string;
+  recordWebm: string;
   moreOptions: string;
   speedLabel: string;
   speedHint: string;
@@ -54,16 +61,6 @@ export type UiStrings = {
   loopLabel: string;
   loopOnce: string;
   loopOn: string;
-  paletteLabel: string;
-  paletteAmber: string;
-  paletteTeal: string;
-  paletteCream: string;
-  viewLabel: string;
-  viewFalling: string;
-  viewRising: string;
-  keyStyleLabel: string;
-  keyStyleSharp: string;
-  keyStyleRounded: string;
   muteLabel: string;
   soloLabel: string;
   errNotMidi: string;
@@ -127,8 +124,15 @@ export const en: UiStrings = {
   playCta: "Play",
   pauseCta: "Pause",
   seekLabel: "Position in the song",
-  saveFrame: "Save frame",
-  saveFrameHint: "Saves the current view as a PNG picture.",
+  resolutionLabel: "Resolution",
+  resolution360: "640 × 360",
+  resolution720: "1280 × 720",
+  resolution1080: "1920 × 1080",
+  lengthFull: "Full song",
+  length15: "15 seconds",
+  length30: "30 seconds",
+  length60: "60 seconds",
+  recordWebm: "Record WebM",
   moreOptions: "More options",
   speedLabel: "Speed",
   speedHint: "1 plays the file at its own tempo.",
@@ -137,16 +141,6 @@ export const en: UiStrings = {
   loopLabel: "Loop",
   loopOnce: "Once",
   loopOn: "Loop",
-  paletteLabel: "Palette",
-  paletteAmber: "Amber stage",
-  paletteTeal: "Teal stage",
-  paletteCream: "Cream stage",
-  viewLabel: "View",
-  viewFalling: "Notes fall",
-  viewRising: "Notes rise",
-  keyStyleLabel: "Key style",
-  keyStyleSharp: "Sharp",
-  keyStyleRounded: "Rounded",
   muteLabel: "Mute",
   soloLabel: "Solo",
   errNotMidi: "That file is not a MIDI file. Choose a .mid file.",

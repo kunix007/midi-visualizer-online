@@ -13,7 +13,7 @@ import type { UiStrings } from "@/lib/ui-strings";
 
 type Phase = "idle" | "working" | "success" | "error";
 type TrackState = { muted: boolean; solo: boolean };
-type PaletteName = "amber" | "teal" | "cream";
+type PaletteName = "amber";
 
 type Settings = {
   speed: number;
@@ -35,9 +35,7 @@ type AudioEngine = {
 };
 
 const PALETTES: Record<PaletteName, string[]> = {
-  amber: ["#e8a23a", "#8fd0c6", "#f4f1ea", "#c9862e", "#6fb5aa"],
-  teal: ["#8fd0c6", "#e8a23a", "#f4f1ea", "#5aa89d", "#d9b06a"],
-  cream: ["#f4f1ea", "#e8a23a", "#8fd0c6", "#d8d2c6", "#c9862e"],
+  amber: ["#e8c56b", "#7fd0c8", "#f4f1ea", "#c9a44a", "#5db3a8"],
 };
 
 const WHITE = [0, 2, 4, 5, 7, 9, 11];
@@ -60,9 +58,6 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
   const [speed, setSpeed] = useState("1");
   const [volume, setVolume] = useState("0.8");
   const [loop, setLoop] = useState<"off" | "on">("off");
-  const [palette, setPalette] = useState<PaletteName>("amber");
-  const [view, setView] = useState<"falling" | "rising">("falling");
-  const [keyStyle, setKeyStyle] = useState<"sharp" | "rounded">("sharp");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -182,7 +177,7 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
     c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
     const s = settingsRef.current;
     const colors = PALETTES[s.palette];
-    c2d.fillStyle = "#0f1626";
+    c2d.fillStyle = "#101c38";
     c2d.fillRect(0, 0, W, H);
 
     const kbH = Math.min(64, Math.max(40, H * 0.2));
@@ -273,14 +268,14 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
       c2d.fillStyle = sounding.has(p) ? colors[0] : "#efeae2";
       c2d.fillRect(i * ww + 0.5, kbTop, ww - 1, kbH);
     }
-    c2d.fillStyle = "#12192b";
+    c2d.fillStyle = "#101c38";
     for (let i = 1; i < whites.length; i++) c2d.fillRect(i * ww - 0.5, kbTop, 1, kbH);
     for (let p = lo; p <= hi; p++) {
       const pc = ((p % 12) + 12) % 12;
       if (WHITE.includes(pc)) continue;
       const g = keyGeom(p);
       if (!g) continue;
-      c2d.fillStyle = sounding.has(p) ? colors[0] : "#313e5e";
+      c2d.fillStyle = sounding.has(p) ? colors[0] : "#141820";
       const kh = kbH * 0.62;
       if (rounded && typeof c2d.roundRect === "function") {
         c2d.beginPath();
@@ -560,25 +555,6 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
     audioRef.current = null;
   }, [stopLoop]);
 
-  // ---- save frame ------------------------------------------------------
-
-  const saveFrame = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      const base = (fileName ?? "midi").replace(/\.(mid|midi)$/i, "").replace(/[^\w-]+/g, "-");
-      a.download = `${base}-frame.png`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
-    }, "image/png");
-  }, [fileName]);
-
   // ---- render ----------------------------------------------------------
 
   const ready = phase === "success" && parsed !== null;
@@ -693,69 +669,48 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
             <output ref={outRef}>0:00</output> / {parsed ? formatDuration(parsed.duration) : "0:00"}
           </span>
         </div>
-        {ready ? (
-          <button type="button" className="mv-btn" data-shipsite-export onClick={saveFrame}>
-            {ui.saveFrame}
-          </button>
-        ) : null}
       </div>
 
-      {ready && parsed ? (
-        <ul className="mv-tracks">
-          {parsed.tracks.map((t, i) => {
-            const st = trackStates[i] ?? { muted: false, solo: false };
-            const name = t.name || `${ui.trackWord} ${i + 1}`;
-            const colors = PALETTES[palette];
-            return (
-              <li key={`${t.index}-${i}`}>
-                <span className="mv-track-swatch" style={{ background: colors[i % colors.length] }} aria-hidden="true" />
-                <span className="mv-track-name">{name}</span>
-                <span className="mv-track-count">
-                  {t.noteCount} {t.noteCount === 1 ? ui.noteWord : ui.notesWord}
-                </span>
-                <button
-                  type="button"
-                  className="mv-tbtn"
-                  data-mute
-                  aria-pressed={st.muted}
-                  aria-label={`${ui.muteLabel}: ${name}`}
-                  onClick={() => toggleMute(i)}
-                >
-                  {ui.muteLabel}
-                </button>
-                <button
-                  type="button"
-                  className="mv-tbtn"
-                  data-solo
-                  aria-pressed={st.solo}
-                  aria-label={`${ui.soloLabel}: ${name}`}
-                  onClick={() => toggleSolo(i)}
-                >
-                  {ui.soloLabel}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
+      <div className="mv-tweaks">
+        <label className="mv-range" htmlFor="mv-speed">
+          <span className="mv-range-label">{ui.speedLabel}</span>
+          <input
+            id="mv-speed"
+            type="range"
+            data-tool-input="speed"
+            min={0.25}
+            max={2}
+            step={0.05}
+            value={speed}
+            onChange={(e) => setSpeedValue(e.target.value)}
+            disabled={!ready}
+          />
+          <output>{speed}x</output>
+        </label>
+        <label className="mv-range" htmlFor="mv-volume">
+          <span className="mv-range-label">{ui.volumeLabel}</span>
+          <input
+            id="mv-volume"
+            type="range"
+            data-tool-input="volume"
+            min={0}
+            max={1}
+            step={0.05}
+            value={volume}
+            onChange={(e) => setVolumeValue(e.target.value)}
+            disabled={!ready}
+          />
+          <output>{Math.round(Number(volume) * 100)}</output>
+        </label>
+      </div>
 
-      <details className="mv-more">
+      <details className="mv-more" open={!ready}>
         <summary>{ui.moreOptions}</summary>
         <div className="mv-more-grid">
           <div className="mv-settings">
-            <label className="mv-field" htmlFor="mv-speed">
-              <span className="mv-field-label">{ui.speedLabel}</span>
-              <input
-                id="mv-speed"
-                type="number"
-                data-tool-input="speed"
-                min={0.25}
-                max={2}
-                step={0.05}
-                value={speed}
-                onChange={(e) => setSpeedValue(e.target.value)}
-              />
-            </label>
+            <button type="button" className="mv-demo" data-shipsite-sample data-shipsite-example onClick={loadDemo}>
+              {ui.loadDemo}
+            </button>
             <label className="mv-field" htmlFor="mv-volume">
               <span className="mv-field-label">{ui.volumeLabel}</span>
               <input
@@ -809,17 +764,6 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
 
     </section>
 
-    <div className="mv-demo-row">
-      <button type="button" className="mv-demo" data-shipsite-sample data-shipsite-example onClick={loadDemo}>
-        {ui.loadDemo}
-      </button>
-      {demo ? (
-        <p className="mv-credit" data-shipsite-example-credit>
-          {ui.demoCredit}{" "}
-          <a href="https://www.mutopiaproject.org/" rel="noopener noreferrer">mutopiaproject.org</a>
-        </p>
-      ) : null}
-    </div>
     </>
   );
 }
