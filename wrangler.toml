@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-bb343892-adb-midi-visualizer.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_bb343892-adb"
 
 [env.preview]
 name = "midi-visualizer-online-preview"
@@ -41,6 +42,15 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-bb343892-adb-midi-visualizer.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_bb343892-adb"
+
+# The site's D1 database: sessions, pay orders/plans, export counts, contact
+# messages and aggregate events. Preview and production use separate databases
+# so QA's test data never mixes with production records.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "midi-visualizer-online-preview"
+database_id = "f86dc5f2-3108-4723-b28c-b416bd610d24"
 
 [env.production]
 name = "midi-visualizer-online"
@@ -61,3 +71,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-bb343892-adb-midi-visualizer.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_bb343892-adb"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "midi-visualizer-online-prod"
+database_id = "184dfd44-5476-4859-8dfd-abc11f38b5c7"

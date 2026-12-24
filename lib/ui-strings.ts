@@ -1,54 +1,173 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Every word this site's own code writes for a visitor — tool labels, states,
+// errors, aria-labels, the chrome's words — comes from here by key. A client
+// component receives these as props; it never imports lib/site-config.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+export type UiStrings = {
+  // chrome
+  brandName: string;
+  skipToContent: string;
+  navVisualizer: string;
+  navPricing: string;
+  navContact: string;
+  navMainLabel: string;
+  menuOpen: string;
+  menuClose: string;
+  footerProductTitle: string;
+  footerTrustTitle: string;
+  footerPricing: string;
+  footerContact: string;
+  footerPrivacy: string;
+  footerTerms: string;
+  footerCookies: string;
+  footerRefunds: string;
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+  // tool
+  toolLabel: string;
+  dropTitle: string;
+  dropSub: string;
+  chooseFile: string;
+  loadDemo: string;
+  demoCredit: string;
+  loadedFrom: string;
+  reading: string;
+  tempoLabel: string;
+  bpmUnit: string;
+  keyLabel: string;
+  lengthLabel: string;
+  tracksLabel: string;
+  trackWord: string;
+  tracksWord: string;
+  noteWord: string;
+  notesWord: string;
+  canvasLabel: string;
+  addFileCta: string;
+  playCta: string;
+  pauseCta: string;
+  seekLabel: string;
+  saveFrame: string;
+  saveFrameHint: string;
+  moreOptions: string;
+  speedLabel: string;
+  speedHint: string;
+  volumeLabel: string;
+  volumeHint: string;
+  loopLabel: string;
+  loopOnce: string;
+  loopOn: string;
+  paletteLabel: string;
+  paletteAmber: string;
+  paletteTeal: string;
+  paletteCream: string;
+  viewLabel: string;
+  viewFalling: string;
+  viewRising: string;
+  keyStyleLabel: string;
+  keyStyleSharp: string;
+  keyStyleRounded: string;
+  muteLabel: string;
+  soloLabel: string;
+  errNotMidi: string;
+  errCantRead: string;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+  // contact form
+  contactName: string;
+  contactNameHint: string;
+  contactEmail: string;
+  contactEmailHint: string;
+  contactMessage: string;
+  contactMessageHint: string;
+  contactSend: string;
+  contactSending: string;
+  contactSent: string;
+  contactFailed: string;
+
+  // shared small words
+  notOnSale: string;
+  updatedLabel: string;
+  backToTool: string;
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
+export const en: UiStrings = {
+  brandName: "MIDI Visualizer",
+  skipToContent: "Skip to the visualizer",
+  navVisualizer: "Visualizer",
+  navPricing: "Pricing",
+  navContact: "Contact",
+  navMainLabel: "Site navigation",
+  menuOpen: "Menu",
+  menuClose: "Close menu",
+  footerProductTitle: "Product",
+  footerTrustTitle: "Trust",
+  footerPricing: "Pricing",
+  footerContact: "Contact",
+  footerPrivacy: "Privacy",
+  footerTerms: "Terms",
+  footerCookies: "Cookies",
+  footerRefunds: "Refunds",
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
+  toolLabel: "MIDI visualizer",
+  dropTitle: "Drop a .mid file",
+  dropSub: "It stays in this browser. Never uploaded.",
+  chooseFile: "Choose file",
+  loadDemo: "Load demo song",
+  demoCredit: "Demo: The Entertainer — Scott Joplin (1902). Public domain, from the Mutopia Project.",
+  loadedFrom: "Loaded",
+  reading: "Reading the file…",
+  tempoLabel: "Tempo",
+  bpmUnit: "BPM",
+  keyLabel: "Key",
+  lengthLabel: "Length",
+  tracksLabel: "Tracks",
+  trackWord: "track",
+  tracksWord: "tracks",
+  noteWord: "note",
+  notesWord: "notes",
+  canvasLabel: "Falling-note stage",
+  addFileCta: "Add a MIDI file",
+  playCta: "Play",
+  pauseCta: "Pause",
+  seekLabel: "Position in the song",
+  saveFrame: "Save frame",
+  saveFrameHint: "Saves the current view as a PNG picture.",
+  moreOptions: "More options",
+  speedLabel: "Speed",
+  speedHint: "1 plays the file at its own tempo.",
+  volumeLabel: "Volume",
+  volumeHint: "0 is silent, 1 is full.",
+  loopLabel: "Loop",
+  loopOnce: "Once",
+  loopOn: "Loop",
+  paletteLabel: "Palette",
+  paletteAmber: "Amber stage",
+  paletteTeal: "Teal stage",
+  paletteCream: "Cream stage",
+  viewLabel: "View",
+  viewFalling: "Notes fall",
+  viewRising: "Notes rise",
+  keyStyleLabel: "Key style",
+  keyStyleSharp: "Sharp",
+  keyStyleRounded: "Rounded",
+  muteLabel: "Mute",
+  soloLabel: "Solo",
+  errNotMidi: "That file is not a MIDI file. Choose a .mid file.",
+  errCantRead: "This file could not be read. Choose another .mid file.",
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
+  contactName: "Name",
+  contactNameHint: "Optional — it helps us reply like a person.",
+  contactEmail: "Email",
+  contactEmailHint: "We reply to this address.",
+  contactMessage: "Message",
+  contactMessageHint: "What happened, and which file or page?",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Message stored. We reply by email.",
+  contactFailed: "The message could not be stored. Try again, or write to the address on this page.",
 
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  notOnSale: "Not on sale yet — this page describes the plan ahead of launch.",
+  updatedLabel: "Last updated",
+  backToTool: "Drop in a MIDI file",
+};
+
+export function uiStringsFor(_lang?: string): UiStrings {
+  return en;
 }

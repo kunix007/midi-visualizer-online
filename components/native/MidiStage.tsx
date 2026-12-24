@@ -1,0 +1,816 @@
+"use client";
+
+// The midi-stage tool: drop a .mid file in, see tempo/key/length/tracks, watch
+// falling notes over a piano with live spectrum, and shape playback (seek,
+// speed, volume, loop, per-track mute/solo). Everything runs in the browser.
+// Every word a visitor reads comes in as props (UiStrings) — this component
+// never imports lib/site-config.
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { parseMidi, MidiParseError, formatDuration, formatTempo, type MidiParseResult } from "@/lib/midi";
+import { SiteEvents } from "@/components/SiteEvents";
+import type { UiStrings } from "@/lib/ui-strings";
+
+type Phase = "idle" | "working" | "success" | "error";
+type TrackState = { muted: boolean; solo: boolean };
+type PaletteName = "amber" | "teal" | "cream";
+
+type Settings = {
+  speed: number;
+  volume: number;
+  loop: "off" | "on";
+  palette: PaletteName;
+  view: "falling" | "rising";
+  keyStyle: "sharp" | "rounded";
+};
+
+type AudioEngine = {
+  ctx: AudioContext;
+  master: GainNode;
+  analyser: AnalyserNode;
+  startPos: number;
+  startCtxTime: number;
+  schedIdx: number;
+  active: { osc: OscillatorNode; gain: GainNode; track: number; until: number }[];
+};
+
+const PALETTES: Record<PaletteName, string[]> = {
+  amber: ["#e8a23a", "#8fd0c6", "#f4f1ea", "#c9862e", "#6fb5aa"],
+  teal: ["#8fd0c6", "#e8a23a", "#f4f1ea", "#5aa89d", "#d9b06a"],
+  cream: ["#f4f1ea", "#e8a23a", "#8fd0c6", "#d8d2c6", "#c9862e"],
+};
+
+const WHITE = [0, 2, 4, 5, 7, 9, 11];
+const LOOKAHEAD = 0.6; // seconds of song scheduled ahead of the playhead
+const WINDOW = 2.6; // seconds of music visible on the stage
+const SWEEP = 4; // sweep span when the file itself is shorter than a second
+
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+export default function MidiStage({ ui }: { ui: UiStrings }) {
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [parsed, setParsed] = useState<MidiParseResult | null>(null);
+  const [fileName, setFileName] = useState<string | null>(null);
+  const [demo, setDemo] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [errCode, setErrCode] = useState<string | undefined>(undefined);
+  const [playing, setPlaying] = useState(false);
+  const [trackStates, setTrackStates] = useState<TrackState[]>([]);
+  const [dragOver, setDragOver] = useState(false);
+  const [speed, setSpeed] = useState("1");
+  const [volume, setVolume] = useState("0.8");
+  const [loop, setLoop] = useState<"off" | "on">("off");
+  const [palette, setPalette] = useState<PaletteName>("amber");
+  const [view, setView] = useState<"falling" | "rising">("falling");
+  const [keyStyle, setKeyStyle] = useState<"sharp" | "rounded">("sharp");
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const seekRef = useRef<HTMLInputElement>(null);
+  const outRef = useRef<HTMLOutputElement>(null);
+  const parsedRef = useRef<MidiParseResult | null>(null);
+  const settingsRef = useRef<Settings>({ speed: 1, volume: 0.8, loop: "off", palette: "amber", view: "falling", keyStyle: "sharp" });
+  const trackStatesRef = useRef<TrackState[]>([]);
+  const audioRef = useRef<AudioEngine | null>(null);
+  const rafRef = useRef<number>(0);
+  const playingRef = useRef(false);
+  const posRef = useRef(0);
+  const specDataRef = useRef<Uint8Array<ArrayBuffer> | null>(null);
+
+  // ---- audio helpers -------------------------------------------------
+
+  const trackGain = useCallback((track: number): number => {
+    const states = trackStatesRef.current;
+    if (!states.length || track >= states.length) return 1;
+    const st = states[track];
+    if (st.muted) return 0;
+    if (states.some((s) => s.solo) && !st.solo) return 0;
+    return 1;
+  }, []);
+
+  const cancelActive = useCallback(() => {
+    const a = audioRef.current;
+    if (!a) return;
+    for (const node of a.active) {
+      try { node.osc.stop(0); } catch { /* already stopped */ }
+      try { node.osc.disconnect(); node.gain.disconnect(); } catch { /* detached */ }
+    }
+    a.active = [];
+  }, []);
+
+  const ensureAudio = useCallback((): AudioEngine => {
+    if (audioRef.current) return audioRef.current;
+    const Ctor: typeof AudioContext | undefined =
+      typeof window !== "undefined"
+        ? window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+        : undefined;
+    if (!Ctor) throw new Error("no-audio");
+    const ctx = new Ctor();
+    const master = ctx.createGain();
+    master.gain.value = settingsRef.current.volume;
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.6;
+    master.connect(analyser);
+    analyser.connect(ctx.destination);
+    specDataRef.current = new Uint8Array(new ArrayBuffer(analyser.frequencyBinCount));
+    const engine: AudioEngine = { ctx, master, analyser, startPos: 0, startCtxTime: ctx.currentTime, schedIdx: 0, active: [] };
+    audioRef.current = engine;
+    return engine;
+  }, []);
+
+  const resetTo = useCallback((t: number) => {
+    const a = audioRef.current;
+    posRef.current = t;
+    if (a) {
+      cancelActive();
+      a.startPos = t;
+      a.startCtxTime = a.ctx.currentTime;
+      const notes = parsedRef.current?.notes ?? [];
+      let i = 0;
+      while (i < notes.length && notes[i].start < t) i++;
+      a.schedIdx = i;
+    }
+  }, [cancelActive]);
+
+  const scheduleAhead = useCallback((pos: number) => {
+    const a = audioRef.current;
+    const parsedNow = parsedRef.current;
+    if (!a || !parsedNow) return;
+    const notes = parsedNow.notes;
+    while (a.schedIdx < notes.length && notes[a.schedIdx].start < pos + LOOKAHEAD) {
+      const note = notes[a.schedIdx++];
+      const gain = trackGain(note.track);
+      const speedNow = settingsRef.current.speed;
+      const t0 = Math.max(a.ctx.currentTime + 0.01, a.startCtxTime + (note.start - a.startPos) / speedNow);
+      const durS = Math.max(0.05, (note.end - note.start) / speedNow);
+      if (gain > 0 && t0 < a.ctx.currentTime + LOOKAHEAD + 1.5) {
+        const osc = a.ctx.createOscillator();
+        osc.type = "triangle";
+        osc.frequency.value = 440 * Math.pow(2, (note.midi - 69) / 12);
+        const g = a.ctx.createGain();
+        const peak = Math.min(0.5, 0.14 + (note.velocity / 127) * 0.24) * gain;
+        g.gain.setValueAtTime(0, t0);
+        g.gain.linearRampToValueAtTime(peak, t0 + 0.012);
+        g.gain.setTargetAtTime(0, t0 + durS, 0.05);
+        osc.connect(g);
+        g.connect(a.master);
+        osc.start(t0);
+        osc.stop(t0 + durS + 0.4);
+        a.active.push({ osc, gain: g, track: note.track, until: t0 + durS + 0.45 });
+      }
+    }
+    if (a.active.length > 256) {
+      const now = a.ctx.currentTime;
+      a.active = a.active.filter((n) => n.until > now - 0.2);
+    }
+  }, [trackGain]);
+
+  // ---- drawing -------------------------------------------------------
+
+  const drawFrame = useCallback((pos: number) => {
+    const canvas = canvasRef.current;
+    const parsedNow = parsedRef.current;
+    if (!canvas || !parsedNow) return;
+    const c2d = canvas.getContext("2d");
+    if (!c2d) return;
+    const dpr = window.devicePixelRatio || 1;
+    const W = canvas.width / dpr;
+    const H = canvas.height / dpr;
+    if (!W || !H) return;
+    c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const s = settingsRef.current;
+    const colors = PALETTES[s.palette];
+    c2d.fillStyle = "#0f1626";
+    c2d.fillRect(0, 0, W, H);
+
+    const kbH = Math.min(64, Math.max(40, H * 0.2));
+    const falling = s.view !== "rising";
+    const kbTop = falling ? H - kbH : 0;
+    const fieldTop = falling ? 0 : kbH;
+    const fieldH = H - kbH;
+    const pps = fieldH / WINDOW;
+    const notes = parsedNow.notes;
+    const lo = notes.length ? Math.max(21, parsedNow.pitchLow - 3) : 48;
+    const hi = notes.length ? Math.min(108, parsedNow.pitchHigh + 3) : 72;
+    const whites: number[] = [];
+    for (let p = lo; p <= hi; p++) if (WHITE.includes(((p % 12) + 12) % 12)) whites.push(p);
+    const whiteIndex = new Map<number, number>();
+    whites.forEach((p, i) => whiteIndex.set(p, i));
+    const ww = W / Math.max(1, whites.length);
+    const rounded = s.keyStyle === "rounded";
+    const keyGeom = (midi: number): { x: number; w: number; black: boolean } | null => {
+      const pc = ((midi % 12) + 12) % 12;
+      if (WHITE.includes(pc)) {
+        const i = whiteIndex.get(midi);
+        if (i === undefined) return null;
+        return { x: i * ww + 1, w: Math.max(2, ww - 2), black: false };
+      }
+      const leftWhite = whiteIndex.get(midi - 1);
+      if (leftWhite === undefined) return null;
+      const bw = ww * 0.62;
+      return { x: (leftWhite + 1) * ww - bw / 2, w: bw, black: true };
+    };
+
+    // spectrum band (opposite the keyboard)
+    const specH = 22;
+    const specBase = falling ? 0 : H;
+    const analyser = audioRef.current?.analyser;
+    const specData = specDataRef.current;
+    const bars = 44;
+    c2d.globalAlpha = 0.55;
+    c2d.fillStyle = colors[0];
+    for (let i = 0; i < bars; i++) {
+      let level = 0;
+      if (analyser && specData && playingRef.current) {
+        const idx = Math.floor((i / bars) * specData.length * 0.62);
+        level = specData[idx] / 255;
+      }
+      const bh = 2 + level * (specH - 4);
+      const x = (i / bars) * W;
+      c2d.fillRect(x + 1, falling ? specBase : specBase - bh, (W / bars) - 2, bh);
+    }
+    c2d.globalAlpha = 1;
+
+    // note bars
+    const sounding = new Set<number>();
+    for (const n of notes) if (n.start <= pos && pos < n.end) sounding.add(n.midi);
+    for (const n of notes) {
+      if (n.start > pos + WINDOW + 0.4) break;
+      if (n.end < pos - 0.02) continue;
+      const g = keyGeom(n.midi);
+      if (!g) continue;
+      let yA: number, yB: number;
+      if (falling) {
+        yB = kbTop - (n.start - pos) * pps;
+        yA = kbTop - (n.end - pos) * pps;
+        yA = Math.max(fieldTop + 2, yA);
+        yB = Math.min(kbTop - 1, yB);
+      } else {
+        yA = kbTop + kbH + (n.start - pos) * pps;
+        yB = kbTop + kbH + (n.end - pos) * pps;
+        yA = Math.max(kbTop + kbH + 1, yA);
+        yB = Math.min(fieldTop + fieldH - 2, yB);
+      }
+      const bh = yB - yA;
+      if (bh < 1.5) continue;
+      c2d.globalAlpha = sounding.has(n.midi) ? 1 : 0.85;
+      c2d.fillStyle = colors[n.track % colors.length];
+      if (rounded && typeof c2d.roundRect === "function") {
+        c2d.beginPath();
+        c2d.roundRect(g.x, yA, g.w, bh, 3);
+        c2d.fill();
+      } else {
+        c2d.fillRect(g.x, yA, g.w, bh);
+      }
+    }
+    c2d.globalAlpha = 1;
+
+    // keyboard
+    for (let i = 0; i < whites.length; i++) {
+      const p = whites[i];
+      c2d.fillStyle = sounding.has(p) ? colors[0] : "#efeae2";
+      c2d.fillRect(i * ww + 0.5, kbTop, ww - 1, kbH);
+    }
+    c2d.fillStyle = "#12192b";
+    for (let i = 1; i < whites.length; i++) c2d.fillRect(i * ww - 0.5, kbTop, 1, kbH);
+    for (let p = lo; p <= hi; p++) {
+      const pc = ((p % 12) + 12) % 12;
+      if (WHITE.includes(pc)) continue;
+      const g = keyGeom(p);
+      if (!g) continue;
+      c2d.fillStyle = sounding.has(p) ? colors[0] : "#313e5e";
+      const kh = kbH * 0.62;
+      if (rounded && typeof c2d.roundRect === "function") {
+        c2d.beginPath();
+        c2d.roundRect(g.x, falling ? kbTop : kbTop + kbH - kh, g.w, kh, [2, 2, 0, 0]);
+        c2d.fill();
+      } else {
+        c2d.fillRect(g.x, falling ? kbTop : kbTop + kbH - kh, g.w, kh);
+      }
+    }
+
+    // strike line + playhead sweep
+    const strikeY = falling ? kbTop : kbTop + kbH;
+    c2d.fillStyle = colors[0];
+    c2d.globalAlpha = 0.9;
+    c2d.fillRect(0, strikeY - 1, W, 2);
+    c2d.globalAlpha = 1;
+    if (playingRef.current) {
+      const span = parsedNow.duration >= 1 ? parsedNow.duration : SWEEP;
+      const x = ((pos % span) / span) * W;
+      c2d.fillStyle = colors[0];
+      c2d.globalAlpha = 0.85;
+      c2d.fillRect(x - 1, kbTop, 2, kbH);
+      c2d.globalAlpha = 1;
+    }
+  }, []);
+
+  const syncSeek = useCallback((pos: number) => {
+    const max = parsedRef.current?.duration ?? 0;
+    if (seekRef.current) seekRef.current.value = String(clamp(pos, 0, Math.max(max, 0.01)));
+    if (outRef.current) outRef.current.textContent = formatDuration(pos);
+  }, []);
+
+  // ---- playback loop -------------------------------------------------
+
+  const stopLoop = useCallback(() => {
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = 0;
+  }, []);
+
+  const startLoop = useCallback(() => {
+    stopLoop();
+    const tick = () => {
+      if (!playingRef.current) return;
+      const a = audioRef.current;
+      const parsedNow = parsedRef.current;
+      if (!a || !parsedNow) return;
+      let pos = a.startPos + (a.ctx.currentTime - a.startCtxTime) * settingsRef.current.speed;
+      const dur = parsedNow.duration;
+      if (dur >= 1) {
+        if (pos >= dur) {
+          if (settingsRef.current.loop === "on") {
+            resetTo(0);
+            pos = 0;
+          } else {
+            posRef.current = dur;
+            playingRef.current = false;
+            setPlaying(false);
+            stopLoop();
+            syncSeek(dur);
+            drawFrame(dur);
+            return;
+          }
+        }
+      } else if (pos >= SWEEP) {
+        resetTo(0);
+        pos = 0;
+      }
+      scheduleAhead(pos);
+      posRef.current = pos;
+      syncSeek(pos);
+      drawFrame(pos);
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+  }, [drawFrame, resetTo, scheduleAhead, stopLoop, syncSeek]);
+
+  const togglePlay = useCallback(() => {
+    const parsedNow = parsedRef.current;
+    if (!parsedNow) {
+      fileInputRef.current?.click();
+      return;
+    }
+    if (playingRef.current) {
+      playingRef.current = false;
+      setPlaying(false);
+      audioRef.current?.ctx.suspend();
+      stopLoop();
+      drawFrame(posRef.current);
+      return;
+    }
+    let engine: AudioEngine;
+    try {
+      engine = ensureAudio();
+    } catch {
+      return;
+    }
+    const dur = parsedNow.duration;
+    if (posRef.current >= dur && dur >= 1) resetTo(0);
+    engine.startPos = posRef.current;
+    engine.startCtxTime = engine.ctx.currentTime;
+    const notes = parsedNow.notes;
+    let i = 0;
+    while (i < notes.length && notes[i].start < posRef.current) i++;
+    engine.schedIdx = i;
+    void engine.ctx.resume();
+    playingRef.current = true;
+    setPlaying(true);
+    startLoop();
+  }, [drawFrame, ensureAudio, resetTo, startLoop, stopLoop]);
+
+  const seekTo = useCallback((t: number) => {
+    const parsedNow = parsedRef.current;
+    if (!parsedNow) return;
+    const max = Math.max(parsedNow.duration, 0.01);
+    resetTo(clamp(t, 0, max));
+    if (!playingRef.current) drawFrame(posRef.current);
+    syncSeek(posRef.current);
+  }, [drawFrame, resetTo, syncSeek]);
+
+  // ---- loading -------------------------------------------------------
+
+  const loadInto = useCallback(
+    async (file: File, fromDemo: boolean) => {
+      setErr(null);
+      setErrCode(undefined);
+      setPhase("working");
+      await new Promise((r) => setTimeout(r, 30));
+      try {
+        const result = parseMidi(await file.arrayBuffer());
+        if (playingRef.current) {
+          playingRef.current = false;
+          setPlaying(false);
+          stopLoop();
+          audioRef.current?.ctx.suspend();
+        }
+        cancelActive();
+        parsedRef.current = result;
+        setParsed(result);
+        const fresh = result.tracks.map(() => ({ muted: false, solo: false }));
+        trackStatesRef.current = fresh;
+        setTrackStates(fresh);
+        posRef.current = 0;
+        setFileName(file.name);
+        setDemo(fromDemo);
+        setPhase("success");
+        syncSeek(0);
+      } catch (e) {
+        const code = e instanceof MidiParseError ? e.code : null;
+        setErr(code === "not-midi" ? ui.errNotMidi : ui.errCantRead);
+        setErrCode(code === "not-midi" ? "not_midi" : code === "empty" ? "empty" : "corrupt");
+        setPhase(parsedRef.current ? "success" : "error");
+      }
+    },
+    [cancelActive, stopLoop, syncSeek, ui.errCantRead, ui.errNotMidi],
+  );
+
+  const onPick = useCallback(() => fileInputRef.current?.click(), []);
+  const onFileChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (file) void loadInto(file, false);
+      e.target.value = "";
+    },
+    [loadInto],
+  );
+
+  const loadDemo = useCallback(() => {
+    setPhase("working");
+    fetch("/demo/entertainer.mid")
+      .then((res) => {
+        if (!res.ok) throw new Error("demo-missing");
+        return res.blob();
+      })
+      .then((blob) => loadInto(new File([blob], "the-entertainer.mid", { type: "audio/midi" }), true))
+      .catch(() => {
+        setErr(ui.errCantRead);
+        setErrCode("corrupt");
+        setPhase(parsedRef.current ? "success" : "error");
+      });
+  }, [loadInto, ui.errCantRead]);
+
+  // ---- settings changes ----------------------------------------------
+
+  const setSpeedValue = useCallback((raw: string) => {
+    setSpeed(raw);
+    const v = clamp(parseFloat(raw) || 1, 0.25, 2);
+    settingsRef.current.speed = v;
+    const a = audioRef.current;
+    if (a && playingRef.current) {
+      cancelActive();
+      a.startPos = posRef.current;
+      a.startCtxTime = a.ctx.currentTime;
+      const notes = parsedRef.current?.notes ?? [];
+      let i = 0;
+      while (i < notes.length && notes[i].start < posRef.current) i++;
+      a.schedIdx = i;
+    }
+  }, [cancelActive]);
+
+  const setVolumeValue = useCallback((raw: string) => {
+    setVolume(raw);
+    const v = clamp(parseFloat(raw), 0, 1);
+    if (Number.isFinite(v)) {
+      settingsRef.current.volume = v;
+      const a = audioRef.current;
+      if (a) a.master.gain.setTargetAtTime(v, a.ctx.currentTime, 0.01);
+    }
+  }, []);
+
+  const setLoopValue = useCallback((v: "off" | "on") => {
+    setLoop(v);
+    settingsRef.current.loop = v;
+  }, []);
+
+  const applyTracks = useCallback((next: TrackState[]) => {
+    trackStatesRef.current = next;
+    setTrackStates(next);
+    const a = audioRef.current;
+    if (!a) return;
+    const gainFor = (track: number) => {
+      const st = next[track];
+      if (!st) return 1;
+      if (st.muted) return 0;
+      if (next.some((s) => s.solo) && !st.solo) return 0;
+      return 1;
+    };
+    for (const node of a.active) {
+      const g = gainFor(node.track);
+      node.gain.gain.setTargetAtTime(node.gain.gain.value > 0 ? g * Math.max(0.05, node.gain.gain.value) : 0, a.ctx.currentTime, 0.02);
+    }
+  }, []);
+
+  const toggleMute = useCallback(
+    (i: number) => {
+      const next = trackStatesRef.current.map((s, j) => (j === i ? { ...s, muted: !s.muted } : s));
+      applyTracks(next);
+    },
+    [applyTracks],
+  );
+
+  const toggleSolo = useCallback(
+    (i: number) => {
+      const next = trackStatesRef.current.map((s, j) => (j === i ? { ...s, solo: !s.solo } : s));
+      applyTracks(next);
+    },
+    [applyTracks],
+  );
+
+  // ---- canvas sizing + static redraws --------------------------------
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    const canvas = canvasRef.current;
+    if (!stage || !canvas) return;
+    const resize = () => {
+      const dpr = window.devicePixelRatio || 1;
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      if (!w || !h) return;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      drawFrame(posRef.current);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, [drawFrame, phase]);
+
+  useEffect(() => {
+    if (!playingRef.current) drawFrame(posRef.current);
+  }, [drawFrame, palette, view, keyStyle, trackStates, phase, parsed]);
+
+  useEffect(() => () => {
+    stopLoop();
+    audioRef.current?.ctx.close();
+    audioRef.current = null;
+  }, [stopLoop]);
+
+  // ---- save frame ------------------------------------------------------
+
+  const saveFrame = useCallback(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const base = (fileName ?? "midi").replace(/\.(mid|midi)$/i, "").replace(/[^\w-]+/g, "-");
+      a.download = `${base}-frame.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }, "image/png");
+  }, [fileName]);
+
+  // ---- render ----------------------------------------------------------
+
+  const ready = phase === "success" && parsed !== null;
+  const playLabel = !ready ? ui.addFileCta : playing ? ui.pauseCta : ui.playCta;
+  const meta = ready && parsed
+    ? [
+        { label: ui.tempoLabel, value: formatTempo(parsed.tempoBpm), unit: ui.bpmUnit },
+        { label: ui.keyLabel, value: parsed.keyLabel, unit: null },
+        { label: ui.lengthLabel, value: formatDuration(parsed.duration), unit: null },
+        { label: ui.tracksLabel, value: String(parsed.tracks.length), unit: null },
+      ]
+    : [];
+
+  return (
+    <section
+      className="mv-frame"
+      data-capability="midi-stage"
+      data-operation="tool-spec"
+      data-state={phase}
+      data-error={errCode}
+      aria-label={ui.toolLabel}
+    >
+      <SiteEvents />
+
+      <div
+        className={`mv-drop${dragOver ? " mv-drop-over" : ""}`}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragOver(true);
+        }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragOver(false);
+          const file = e.dataTransfer.files?.[0];
+          if (file) void loadInto(file, false);
+        }}
+      >
+        <div className="mv-drop-text">
+          <strong>{ui.dropTitle}</strong>
+          <p>{phase === "working" ? ui.reading : fileName ? `${ui.loadedFrom}: ${fileName}` : ui.dropSub}</p>
+          {err ? (
+            <p className="mv-err" role="alert">
+              {err}
+            </p>
+          ) : null}
+        </div>
+        <div className="mv-drop-actions">
+          <button type="button" className="mv-btn" onClick={onPick}>
+            {ui.chooseFile}
+          </button>
+          <button type="button" className="mv-demo" data-shipsite-sample onClick={loadDemo}>
+            {ui.loadDemo}
+          </button>
+        </div>
+        <input
+          ref={fileInputRef}
+          type="file"
+          data-tool-input="file"
+          accept=".mid,.midi,audio/midi,audio/x-midi"
+          hidden
+          onChange={onFileChange}
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+      </div>
+
+      {ready && parsed ? (
+        <div className="mv-meta" data-tool-output>
+          {meta.map((m) => (
+            <div key={m.label} className="mv-meta-item">
+              <span className="mv-meta-label">{m.label}</span>
+              <span className="mv-meta-value">
+                {m.value}
+                {m.unit ? <small> {m.unit}</small> : null}
+              </span>
+            </div>
+          ))}
+        </div>
+      ) : null}
+
+      {ready ? (
+        <div className="mv-stage" ref={stageRef}>
+          <canvas ref={canvasRef} data-canvas aria-label={ui.canvasLabel} role="img" />
+        </div>
+      ) : null}
+
+      <div className="mv-transport">
+        <button
+          type="button"
+          className="mv-primary"
+          data-play
+          data-jtbd-action
+          onClick={togglePlay}
+          aria-disabled={!ready}
+        >
+          {playLabel}
+        </button>
+        <div className="mv-seek-wrap">
+          <input
+            ref={seekRef}
+            type="range"
+            data-seek
+            className="mv-seek"
+            min={0}
+            max={parsed?.duration && parsed.duration > 0.01 ? parsed.duration : 1}
+            step={0.01}
+            defaultValue={0}
+            disabled={!ready}
+            aria-label={ui.seekLabel}
+            onChange={(e) => seekTo(parseFloat(e.target.value))}
+          />
+          <span className="mv-time">
+            <output ref={outRef}>0:00</output> / {parsed ? formatDuration(parsed.duration) : "0:00"}
+          </span>
+        </div>
+        {ready ? (
+          <button type="button" className="mv-btn" data-shipsite-export onClick={saveFrame}>
+            {ui.saveFrame}
+          </button>
+        ) : null}
+      </div>
+
+      <div className="mv-settings">
+        <label className="mv-field" htmlFor="mv-speed">
+          <span className="mv-field-label">{ui.speedLabel}</span>
+          <input
+            id="mv-speed"
+            type="number"
+            data-tool-input="speed"
+            min={0.25}
+            max={2}
+            step={0.05}
+            value={speed}
+            onChange={(e) => setSpeedValue(e.target.value)}
+          />
+        </label>
+        <label className="mv-field" htmlFor="mv-volume">
+          <span className="mv-field-label">{ui.volumeLabel}</span>
+          <input
+            id="mv-volume"
+            type="number"
+            data-tool-input="volume"
+            min={0}
+            max={1}
+            step={0.05}
+            value={volume}
+            onChange={(e) => setVolumeValue(e.target.value)}
+          />
+        </label>
+        <label className="mv-field" htmlFor="mv-loop">
+          <span className="mv-field-label">{ui.loopLabel}</span>
+          <select id="mv-loop" data-tool-input="loop" value={loop} onChange={(e) => setLoopValue(e.target.value === "on" ? "on" : "off")}>
+            <option value="off">{ui.loopOnce}</option>
+            <option value="on">{ui.loopOn}</option>
+          </select>
+        </label>
+      </div>
+
+      {ready && parsed ? (
+        <ul className="mv-tracks">
+          {parsed.tracks.map((t, i) => {
+            const st = trackStates[i] ?? { muted: false, solo: false };
+            const name = t.name || `${ui.trackWord} ${i + 1}`;
+            const colors = PALETTES[palette];
+            return (
+              <li key={`${t.index}-${i}`}>
+                <span className="mv-track-swatch" style={{ background: colors[i % colors.length] }} aria-hidden="true" />
+                <span className="mv-track-name">{name}</span>
+                <span className="mv-track-count">
+                  {t.noteCount} {t.noteCount === 1 ? ui.noteWord : ui.notesWord}
+                </span>
+                <button
+                  type="button"
+                  className="mv-tbtn"
+                  data-mute
+                  aria-pressed={st.muted}
+                  aria-label={`${ui.muteLabel}: ${name}`}
+                  onClick={() => toggleMute(i)}
+                >
+                  {ui.muteLabel}
+                </button>
+                <button
+                  type="button"
+                  className="mv-tbtn"
+                  data-solo
+                  aria-pressed={st.solo}
+                  aria-label={`${ui.soloLabel}: ${name}`}
+                  onClick={() => toggleSolo(i)}
+                >
+                  {ui.soloLabel}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+
+      <details className="mv-more">
+        <summary>{ui.moreOptions}</summary>
+        <div className="mv-more-grid">
+          <fieldset>
+            <legend>{ui.paletteLabel}</legend>
+            {(["amber", "teal", "cream"] as const).map((p) => (
+              <label key={p} className="mv-chip">
+                <input type="radio" name="mv-palette" checked={palette === p} onChange={() => setPalette(p)} />
+                {p === "amber" ? ui.paletteAmber : p === "teal" ? ui.paletteTeal : ui.paletteCream}
+              </label>
+            ))}
+          </fieldset>
+          <fieldset>
+            <legend>{ui.viewLabel}</legend>
+            {(["falling", "rising"] as const).map((v) => (
+              <label key={v} className="mv-chip">
+                <input type="radio" name="mv-view" checked={view === v} onChange={() => setView(v)} />
+                {v === "falling" ? ui.viewFalling : ui.viewRising}
+              </label>
+            ))}
+          </fieldset>
+          <fieldset>
+            <legend>{ui.keyStyleLabel}</legend>
+            {(["sharp", "rounded"] as const).map((k) => (
+              <label key={k} className="mv-chip">
+                <input type="radio" name="mv-keys" checked={keyStyle === k} onChange={() => setKeyStyle(k)} />
+                {k === "sharp" ? ui.keyStyleSharp : ui.keyStyleRounded}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      </details>
+
+      {demo ? <p className="mv-credit">{ui.demoCredit}</p> : null}
+    </section>
+  );
+}

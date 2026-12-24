@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.133 -2.133 68.267 68.267"><rect width="64" height="64" fill="#0c1220"/><rect x="14" y="10" width="8" height="22" fill="#e8a23a"/><rect x="28" y="16" width="8" height="16" fill="#8fd0c6"/><rect x="42" y="8" width="8" height="24" fill="#e8a23a"/><rect x="12" y="40" width="40" height="14" fill="#f4f1ea"/><rect x="22" y="40" width="6" height="8" fill="#0c1220"/><rect x="36" y="40" width="6" height="8" fill="#0c1220"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="MIDI Visualizer">
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#161e30" stroke="#2a3550"/>
+  <rect x="8" y="11" width="4" height="13" rx="1.5" fill="#f4f1ea"/>
+  <rect x="14" y="7" width="4" height="17" rx="1.5" fill="#e8a23a"/>
+  <rect x="20" y="14" width="4" height="10" rx="1.5" fill="#8fd0c6"/>
+</svg>
