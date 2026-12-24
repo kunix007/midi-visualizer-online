@@ -1,5 +1,6 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { siteConfig } from "@/lib/site-config";
 import { renderCopy } from "@/components/native/renderCopy";
 
 export type LegalItem = { readonly title: string; readonly body: string };
@@ -23,7 +24,7 @@ export default function LegalPage({ content }: { readonly content: LegalContent 
   const ui = uiStringsFor("en");
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfig} />
       <main id="main" className="mv-legal">
         <h1>{content.h1}</h1>
         <p className="mv-legal-lede">{renderCopy(content.heroText)}</p>
@@ -55,7 +56,7 @@ export default function LegalPage({ content }: { readonly content: LegalContent 
           </a>
         </p>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

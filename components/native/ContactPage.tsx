@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { siteConfig } from "@/lib/site-config";
 import { renderCopy } from "@/components/native/renderCopy";
 import raw from "@/content/contact.json";
 
@@ -56,7 +57,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfig} />
       <main id="main" className="mv-page">
         <h1>{content.h1}</h1>
         <p className="mv-page-lede">{renderCopy(content.heroText)}</p>
@@ -114,7 +115,7 @@ export default function ContactPage() {
           </section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

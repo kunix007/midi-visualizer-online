@@ -23,15 +23,15 @@
       "steps": [
         {
           "title": "Pick a MIDI file",
-          "body": "Drag a .mid file onto the page, or click to choose one from your device. The visualizer reads its tempo, key, duration and track count before anything plays."
+          "body": "Drag a .mid file onto the stage, or use Choose file to pick one from your device. No file at hand? Load demo song plays a public-domain piano piece through the same visualizer."
         },
         {
           "title": "Watch the falling notes",
-          "body": "The piano visualizer draws notes falling toward a keyboard in time with midi playback, and a spectrum shows each instrument's share of the sound."
+          "body": "Play draws notes falling onto the piano keyboard in time with the song, and the file's tempo, key, length and track count sit above the keys from the moment it loads."
         },
         {
           "title": "Shape the playback",
-          "body": "Seek anywhere, change speed and volume, loop a passage, and mute or solo individual tracks to hear one hand or one instrument on its own."
+          "body": "Seek anywhere, change speed and volume, loop the song, and mute or solo individual tracks to hear one hand or one instrument on its own. Save frame keeps the current view as a PNG."
         }
       ]
     },
@@ -86,7 +86,7 @@
   "faq": [
     {
       "question": "Is this MIDI visualizer really free?",
-      "answer": "Yes. Watching the visualization and playing the file back costs nothing, and there is no registration required. The site's only paid product is the Creator plan, which sells recorded, watermark-free video export for $5 a month."
+      "answer": "Yes. Watching the visualization, playing the file back and saving a still frame as a PNG all cost nothing, and there is no registration. The site's only paid product is the Creator plan, which sells recorded, watermark-free video export for $5 a month."
     },
     {
       "question": "Do my files get uploaded anywhere?",
@@ -98,15 +98,23 @@
     },
     {
       "question": "Can I change how it looks?",
-      "answer": "The free page draws falling notes, a keyboard and a live spectrum. Selectable visualizer themes are part of the paid direction and are not on this page yet."
+      "answer": "Yes. More options on the stage offers three colour palettes (Amber, Teal and Cream), a choice of falling or rising notes, and two keyboard styles. Playback controls — speed, volume, loop, and per-track mute and solo — are always on the stage."
     },
     {
       "question": "Does it work on a phone?",
-      "answer": "It runs in a mobile browser, but it is built for a desktop screen: the keyboard, the seek bar and per-track controls are much easier to use with a mouse. On a phone, expect a smaller picture and touch-friendly but crowded controls."
+      "answer": "Yes. It runs by touch in a mobile browser: you can load a file, play it and mute tracks the same way. A desktop screen simply gives the keyboard and the per-track controls more room."
     },
     {
       "question": "A file will not open. What now?",
       "answer": "Some .mid files use formats or extra data the parser cannot read. Try a standard General MIDI file first. If yours still fails, use the contact form and say what the file is and what happened."
+    },
+    {
+      "question": "Can I keep a still of a moment I like?",
+      "answer": "Yes. Save frame under the stage saves the current view as a PNG picture on your device. It is free, and it needs no account."
+    },
+    {
+      "question": "How do I try it without a file of my own?",
+      "answer": "Use Load demo song. It loads The Entertainer by Scott Joplin (1902) — a public-domain piano piece from the Mutopia Project — and runs it through the same visualizer, with no upload."
     }
   ],
   "schema": {

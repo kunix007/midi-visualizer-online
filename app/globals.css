@@ -146,19 +146,37 @@ button {
   color: var(--text-muted);
 }
 
+/* Skip link: hidden until keyboard focus, then lands inside the gutter. */
+.ss-skip {
+  position: absolute;
+  left: -100vw;
+  top: 8px;
+  z-index: 60;
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.ss-skip:focus-visible {
+  left: 16px;
+}
+
 /* ---------------------------------------------------------------- chrome */
 
 .mv-header {
   position: relative;
-  padding: 12px 28px;
+  padding: 12px 0;
 }
 
 .mv-header-row {
   display: flex;
   align-items: center;
   gap: 28px;
-  max-width: 1120px;
-  margin: 0 auto;
+  inline-size: min(1200px, 100% - 48px);
+  margin-inline: auto;
 }
 
 .mv-brand {
@@ -173,7 +191,7 @@ button {
   min-height: 44px;
 }
 
-.mv-brand img {
+.mv-brand .brand-logo {
   width: 32px;
   height: 32px;
   flex-shrink: 0;
@@ -182,6 +200,7 @@ button {
 .mv-nav {
   display: flex;
   gap: 10px;
+  margin-left: auto;
 }
 
 .mv-nav a {
@@ -202,12 +221,6 @@ button {
 .mv-nav a[aria-current="page"] {
   color: var(--accent);
   font-weight: 700;
-}
-
-.mv-account {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
 }
 
 .mv-menu-btn {
@@ -427,7 +440,7 @@ button {
 
 .mv-stage {
   position: relative;
-  height: clamp(260px, 34vw, 430px);
+  height: clamp(260px, 30vw, 388px);
   border-radius: var(--radius-control);
   overflow: hidden;
   background: var(--background);
@@ -725,13 +738,13 @@ button {
 
 .mv-footer {
   margin-top: 40px;
-  padding: 28px;
+  padding: 28px 0;
   background: var(--surface);
 }
 
 .mv-footer-inner {
-  max-width: 1120px;
-  margin: 0 auto;
+  inline-size: min(1200px, 100% - 48px);
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -792,7 +805,7 @@ button {
 
 @media (max-width: 700px) {
   .mv-header {
-    padding: 10px 16px;
+    padding: 10px 0;
   }
 
   .mv-header-row {
@@ -806,10 +819,6 @@ button {
   .mv-menu-btn {
     display: inline-flex;
     align-items: center;
-  }
-
-  .mv-account {
-    margin-left: 0;
   }
 
   .mv-frame {
@@ -842,16 +851,16 @@ button {
   }
 
   .mv-footer {
-    padding: 22px 16px;
+    padding: 22px 0;
   }
 }
 
 /* ---- inner pages (pricing, contact, legal) ---- */
 
 .mv-page {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 28px 28px 72px;
+  inline-size: min(1200px, 100% - 48px);
+  margin-inline: auto;
+  padding: 28px 0 72px;
   display: flex;
   flex-direction: column;
   gap: 26px;
@@ -892,9 +901,9 @@ button {
 /* legal */
 
 .mv-legal {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 32px 28px 72px;
+  inline-size: min(780px, 100% - 48px);
+  margin-inline: auto;
+  padding: 32px 0 72px;
   display: flex;
   flex-direction: column;
   gap: 24px;

@@ -1,5 +1,6 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { siteConfig } from "@/lib/site-config";
 import { renderCopy } from "@/components/native/renderCopy";
 import raw from "@/content/pricing.json";
 
@@ -40,7 +41,7 @@ export default function PricingPage() {
   const freeCta = content.ctas.find((cta) => cta.href === "/");
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfig} />
       <main id="main" className="mv-page">
         <h1>{content.h1}</h1>
         <p className="mv-page-lede">{renderCopy(content.heroText)}</p>
@@ -146,7 +147,7 @@ export default function PricingPage() {
           );
         })}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

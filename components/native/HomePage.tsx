@@ -1,5 +1,6 @@
 import { HeroTool, Section, Points, Cards, Closing, Faq, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import MidiStage from "./MidiStage";
 import { uiStringsFor } from "@/lib/ui-strings";
 import content from "@/content/home.json";
@@ -17,7 +18,7 @@ export default function HomePage() {
   const sections = content.sections as HomeSection[];
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool id="tool" title={content.h1} intro={content.heroText}>
           <MidiStage ui={ui} />
@@ -63,7 +64,7 @@ export default function HomePage() {
           }
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

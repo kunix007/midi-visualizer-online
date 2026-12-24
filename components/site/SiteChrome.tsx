@@ -1,35 +1,29 @@
 "use client";
 
 // The site's shared chrome: header (brand mark, nav with aria-current, phone
-// drawer) and footer (config groups + small print). Both export plain
-// components every page renders. Words come from lib/ui-strings; structure
-// data (nav, groups, note, logo) from lib/site-config.json.
+// drawer) and footer (config groups + small print). Both take the site config
+// as a prop; every page passes it. Words come from lib/ui-strings; structure
+// data (nav, groups, note, logo) from the config. The site launches free
+// first: no sign-in and no checkout control render anywhere in the chrome.
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import siteConfig from "@/lib/site-config.json";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { AccountArea } from "@/components/AccountArea";
+import type { SiteConfig } from "@/lib/site-config";
 
-type NavLink = { label: string; href: string };
-
-function headerLinks(pathname: string): NavLink[] {
-  const ui = uiStringsFor(siteConfig.language);
-  const links: NavLink[] = siteConfig.nav.map((l) => ({ label: l.label, href: l.href }));
-  if (!links.some((l) => l.href === "/contact/")) links.push({ label: ui.navContact, href: "/contact/" });
-  return links;
-}
+type SiteHeaderProps = { config: SiteConfig; currentPath?: string };
 
 function isCurrent(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(href);
 }
 
-export function SiteHeader() {
+export function SiteHeader({ config, currentPath }: SiteHeaderProps) {
   const pathname = usePathname();
-  const ui = uiStringsFor(siteConfig.language);
+  const here = currentPath ?? pathname ?? "/";
+  const ui = uiStringsFor(config.language);
   const [open, setOpen] = useState(false);
-  const links = headerLinks(pathname);
+
   return (
     <>
       <a className="ss-skip" href="#main">
@@ -37,21 +31,24 @@ export function SiteHeader() {
       </a>
       <header className="mv-header" data-chrome="site">
         <div className="mv-header-row">
-          <a className="mv-brand" href="/" aria-current={pathname === "/" ? "page" : undefined}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={siteConfig.brandLogo} alt="" width={32} height={32} />
-            <span className="mv-brand-name">{siteConfig.brandName}</span>
+          <a className="mv-brand" href="/" aria-current={here === "/" ? "page" : undefined}>
+            {config.brandLogo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={config.brandLogo} alt="" width={32} height={32} className="brand-logo" />
+            ) : null}
+            <span className="mv-brand-name">{config.brandName}</span>
           </a>
           <nav className="mv-nav" aria-label={ui.navMainLabel}>
-            {links.map((l) => (
-              <a key={l.href} href={l.href} aria-current={isCurrent(pathname, l.href) ? "page" : undefined}>
-                {l.label}
+            {config.nav.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isCurrent(here, link.href) ? "page" : undefined}
+              >
+                {link.label}
               </a>
             ))}
           </nav>
-          <div className="mv-account">
-            <AccountArea />
-          </div>
           <button
             type="button"
             className="mv-menu-btn"
@@ -67,12 +64,16 @@ export function SiteHeader() {
         </div>
         {open ? (
           <nav id="mv-drawer" className="mv-drawer" aria-label={ui.navMainLabel}>
-            {links.map((l) => (
-              <a key={l.href} href={l.href} aria-current={isCurrent(pathname, l.href) ? "page" : undefined} onClick={() => setOpen(false)}>
-                {l.label}
+            {config.nav.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isCurrent(here, link.href) ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
               </a>
             ))}
-            <AccountArea layout="list" />
           </nav>
         ) : null}
       </header>
@@ -80,25 +81,25 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
-  const ui = uiStringsFor(siteConfig.language);
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const ui = uiStringsFor(config.language);
   return (
     <footer className="mv-footer" data-chrome="site">
       <div className="mv-footer-inner">
         <div className="mv-footer-cols">
-          {siteConfig.footerGroups.map((g) => (
-            <nav key={g.title} className="mv-footer-col" aria-label={g.title}>
-              <h2 className="mv-footer-title">{g.title}</h2>
-              {g.links.map((l) => (
-                <a key={l.href} href={l.href}>
-                  {l.label}
+          {(config.footerGroups ?? []).map((group) => (
+            <nav key={group.title} className="mv-footer-col" aria-label={group.title}>
+              <h2 className="mv-footer-title">{group.title}</h2>
+              {group.links.map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.label}
                 </a>
               ))}
             </nav>
           ))}
         </div>
         <div className="mv-footer-small">
-          <p>{siteConfig.footerNote}</p>
+          <p>{config.footerNote}</p>
           <p className="mv-footer-meta">
             Free hosting by{" "}
             <a href="https://shipsite.ai" rel="noopener">

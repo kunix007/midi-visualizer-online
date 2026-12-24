@@ -8,22 +8,6 @@
       "label": "Start using the free tool",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Get Creator monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "creator",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Creator yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "creator-annual",
-      "provider": "stripe"
     }
   ],
   "sections": [
