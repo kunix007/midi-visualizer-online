@@ -53,6 +53,15 @@ export type UiStrings = {
   length30: string;
   length60: string;
   recordWebm: string;
+  exportNeedsFile: string;
+  exportNeedsPlan: string;
+  seePlans: string;
+  exportQuotaGone: string;
+  exportWorking: string;
+  exportSaved: string;
+  downloadWebm: string;
+  exportFailed: string;
+  exportUnsupported: string;
   moreOptions: string;
   speedLabel: string;
   speedHint: string;
@@ -133,6 +142,15 @@ export const en: UiStrings = {
   length30: "30 seconds",
   length60: "60 seconds",
   recordWebm: "Record WebM",
+  exportNeedsFile: "Load a MIDI file first, then record.",
+  exportNeedsPlan: "Video export is part of the Creator plan or the Export Pack.",
+  seePlans: "See plans",
+  exportQuotaGone: "This month's video exports are used up. Your allowance resets on the 1st.",
+  exportWorking: "Recording",
+  exportSaved: "Recording saved.",
+  downloadWebm: "Download video (.webm)",
+  exportFailed: "Recording failed. Your file is untouched — try again.",
+  exportUnsupported: "This browser can't record video here. Try Chrome, Edge or Firefox.",
   moreOptions: "More options",
   speedLabel: "Speed",
   speedHint: "1 plays the file at its own tempo.",

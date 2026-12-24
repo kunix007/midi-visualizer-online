@@ -852,6 +852,57 @@ button {
   margin: 0;
 }
 
+/* Video export row (midi-export): resolution + length + record, honest states. */
+.mv-export {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.mv-export .mv-field {
+  margin: 0;
+}
+
+.mv-record {
+  white-space: nowrap;
+}
+
+.mv-record:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.mv-export-msg {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.mv-export-msg[data-tool-output="error"] {
+  color: var(--accent);
+}
+
+.mv-export-link {
+  margin-left: 10px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .mv-export {
+    grid-template-columns: 1fr;
+  }
+
+  .mv-record {
+    width: 100%;
+  }
+}
+
 /* ---------------------------------------------------------------- page sections */
 
 .mv-card {

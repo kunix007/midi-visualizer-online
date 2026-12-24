@@ -15,6 +15,8 @@ type Phase = "idle" | "working" | "success" | "error";
 type TrackState = { muted: boolean; solo: boolean };
 type PaletteName = "amber";
 
+type ExportMsg = { kind: "notice" | "error" | "working" | "done"; text: string; href?: string; url?: string };
+
 type Settings = {
   speed: number;
   volume: number;
@@ -45,7 +47,7 @@ const SWEEP = 4; // sweep span when the file itself is shorter than a second
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-export default function MidiStage({ ui }: { ui: UiStrings }) {
+export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; variant?: "stage" | "viewer" }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [parsed, setParsed] = useState<MidiParseResult | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
@@ -58,6 +60,11 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
   const [speed, setSpeed] = useState("1");
   const [volume, setVolume] = useState("0.8");
   const [loop, setLoop] = useState<"off" | "on">("off");
+  const [res, setRes] = useState("1280");
+  const [rlen, setRlen] = useState("full");
+  const [exportBusy, setExportBusy] = useState(false);
+  const [exportMsg, setExportMsg] = useState<ExportMsg | null>(null);
+  const [recordSupported, setRecordSupported] = useState(true);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -70,6 +77,10 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
   const audioRef = useRef<AudioEngine | null>(null);
   const rafRef = useRef<number>(0);
   const playingRef = useRef(false);
+  const captureRef = useRef<{ w: number; h: number } | null>(null);
+  const dprRef = useRef(1);
+  const recRef = useRef<MediaRecorder | null>(null);
+  const blobUrlRef = useRef<string | null>(null);
   const posRef = useRef(0);
   const specDataRef = useRef<Uint8Array<ArrayBuffer> | null>(null);
 
@@ -170,7 +181,7 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
     if (!canvas || !parsedNow) return;
     const c2d = canvas.getContext("2d");
     if (!c2d) return;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = dprRef.current;
     const W = canvas.width / dpr;
     const H = canvas.height / dpr;
     if (!W || !H) return;
@@ -490,6 +501,128 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
     settingsRef.current.loop = v;
   }, []);
 
+  // ---- video export (midi-export): quota is checked before recording starts
+
+  useEffect(() => {
+    const ok =
+      typeof MediaRecorder !== "undefined" &&
+      typeof HTMLCanvasElement !== "undefined" &&
+      typeof HTMLCanvasElement.prototype.captureStream === "function";
+    setRecordSupported(ok);
+    return () => {
+      if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
+    };
+  }, []);
+
+  const recordVideo = useCallback(async (): Promise<string> => {
+    const canvas = canvasRef.current;
+    const parsedNow = parsedRef.current;
+    if (!canvas || !parsedNow) throw new Error("missing");
+    if (typeof MediaRecorder === "undefined" || typeof canvas.captureStream !== "function") throw new Error("unsupported");
+    const mime =
+      (["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"] as const).find((m) =>
+        MediaRecorder.isTypeSupported(m),
+      ) ?? null;
+    if (!mime) throw new Error("unsupported");
+    const w = Number(res);
+    const h = w >= 1920 ? 1080 : w >= 1280 ? 720 : 360;
+    const engine = ensureAudio();
+    if (engine.ctx.state === "suspended") await engine.ctx.resume();
+    const recDest = engine.ctx.createMediaStreamDestination();
+    engine.master.connect(recDest);
+    const prevW = canvas.width;
+    const prevH = canvas.height;
+    captureRef.current = { w, h };
+    canvas.width = w;
+    canvas.height = h;
+    dprRef.current = 1;
+    drawFrame(posRef.current);
+    const vstream = canvas.captureStream(30);
+    const stream = new MediaStream([...vstream.getVideoTracks(), ...recDest.stream.getAudioTracks()]);
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: w >= 1280 ? 5_000_000 : 2_500_000 });
+    recRef.current = rec;
+    const chunks: BlobPart[] = [];
+    rec.ondataavailable = (e) => {
+      if (e.data.size > 0) chunks.push(e.data);
+    };
+    const stopped = new Promise<void>((resolve, reject) => {
+      rec.onstop = () => resolve();
+      rec.onerror = () => reject(new Error("record-failed"));
+    });
+    resetTo(0);
+    playingRef.current = true;
+    setPlaying(true);
+    startLoop();
+    rec.start(1000);
+    const total = rlen === "full" ? Math.min(parsedNow.duration, 1200) : Number(rlen);
+    const t0 = performance.now();
+    await new Promise<void>((resolve) => {
+      const iv = window.setInterval(() => {
+        const elapsed = (performance.now() - t0) / 1000;
+        setExportMsg({ kind: "working", text: `${ui.exportWorking} ${formatDuration(Math.min(elapsed, total))} / ${formatDuration(total)}` });
+        if (elapsed >= total || !playingRef.current) {
+          window.clearInterval(iv);
+          resolve();
+        }
+      }, 250);
+    });
+    if (rec.state !== "inactive") rec.stop();
+    await stopped;
+    captureRef.current = null;
+    dprRef.current = window.devicePixelRatio || 1;
+    canvas.width = prevW;
+    canvas.height = prevH;
+    try {
+      engine.master.disconnect(recDest);
+    } catch {
+      /* not connected */
+    }
+    vstream.getTracks().forEach((t) => t.stop());
+    recRef.current = null;
+    playingRef.current = false;
+    setPlaying(false);
+    cancelActive();
+    stopLoop();
+    syncSeek(posRef.current);
+    if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
+    const blob = new Blob(chunks, { type: "video/webm" });
+    if (!blob.size) throw new Error("record-failed");
+    const url = URL.createObjectURL(blob);
+    blobUrlRef.current = url;
+    return url;
+  }, [res, rlen, ui, ensureAudio, drawFrame, resetTo, startLoop, cancelActive, stopLoop, syncSeek]);
+
+  const startExport = useCallback(() => {
+    if (exportBusy) return;
+    if (phase !== "success" || !parsedRef.current) {
+      setExportMsg({ kind: "notice", text: ui.exportNeedsFile });
+      return;
+    }
+    setExportBusy(true);
+    setExportMsg(null);
+    void (async () => {
+      try {
+        const r = await fetch("/api/exports/record", { method: "POST", headers: { "X-Requested-With": "fetch" } });
+        if (r.status === 401) {
+          setExportMsg({ kind: "notice", text: ui.exportNeedsPlan, href: "/pricing/" });
+          return;
+        }
+        if (r.status === 429) {
+          setExportMsg({ kind: "notice", text: ui.exportQuotaGone });
+          return;
+        }
+        if (!r.ok) throw new Error("quota-failed");
+        const url = await recordVideo();
+        setExportMsg({ kind: "done", text: ui.exportSaved, url });
+      } catch (err) {
+        const code = err instanceof Error ? err.message : "";
+        setExportMsg({ kind: "error", text: code === "unsupported" ? ui.exportUnsupported : ui.exportFailed });
+      } finally {
+        setExportBusy(false);
+      }
+    })();
+  }, [exportBusy, phase, ui, recordVideo]);
+
   const applyTracks = useCallback((next: TrackState[]) => {
     trackStatesRef.current = next;
     setTrackStates(next);
@@ -531,7 +664,15 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
     const canvas = canvasRef.current;
     if (!stage || !canvas) return;
     const resize = () => {
-      const dpr = window.devicePixelRatio || 1;
+      const cap = captureRef.current;
+      const dpr = cap ? 1 : window.devicePixelRatio || 1;
+      dprRef.current = dpr;
+      if (cap) {
+        canvas.width = cap.w;
+        canvas.height = cap.h;
+        drawFrame(posRef.current);
+        return;
+      }
       const w = stage.clientWidth;
       const h = stage.clientHeight;
       if (!w || !h) return;
@@ -547,7 +688,7 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
 
   useEffect(() => {
     if (!playingRef.current) drawFrame(posRef.current);
-  }, [drawFrame, palette, view, keyStyle, trackStates, phase, parsed]);
+  }, [drawFrame, trackStates, phase, parsed]);
 
   useEffect(() => () => {
     stopLoop();
@@ -711,19 +852,6 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
             <button type="button" className="mv-demo" data-shipsite-sample data-shipsite-example onClick={loadDemo}>
               {ui.loadDemo}
             </button>
-            <label className="mv-field" htmlFor="mv-volume">
-              <span className="mv-field-label">{ui.volumeLabel}</span>
-              <input
-                id="mv-volume"
-                type="number"
-                data-tool-input="volume"
-                min={0}
-                max={1}
-                step={0.05}
-                value={volume}
-                onChange={(e) => setVolumeValue(e.target.value)}
-              />
-            </label>
             <label className="mv-field" htmlFor="mv-loop">
               <span className="mv-field-label">{ui.loopLabel}</span>
               <select id="mv-loop" data-tool-input="loop" value={loop} onChange={(e) => setLoopValue(e.target.value === "on" ? "on" : "off")}>
@@ -732,35 +860,56 @@ export default function MidiStage({ ui }: { ui: UiStrings }) {
               </select>
             </label>
           </div>
-          <fieldset>
-            <legend>{ui.paletteLabel}</legend>
-            {(["amber", "teal", "cream"] as const).map((p) => (
-              <label key={p} className="mv-chip">
-                <input type="radio" name="mv-palette" checked={palette === p} onChange={() => setPalette(p)} />
-                {p === "amber" ? ui.paletteAmber : p === "teal" ? ui.paletteTeal : ui.paletteCream}
-              </label>
-            ))}
-          </fieldset>
-          <fieldset>
-            <legend>{ui.viewLabel}</legend>
-            {(["falling", "rising"] as const).map((v) => (
-              <label key={v} className="mv-chip">
-                <input type="radio" name="mv-view" checked={view === v} onChange={() => setView(v)} />
-                {v === "falling" ? ui.viewFalling : ui.viewRising}
-              </label>
-            ))}
-          </fieldset>
-          <fieldset>
-            <legend>{ui.keyStyleLabel}</legend>
-            {(["sharp", "rounded"] as const).map((k) => (
-              <label key={k} className="mv-chip">
-                <input type="radio" name="mv-keys" checked={keyStyle === k} onChange={() => setKeyStyle(k)} />
-                {k === "sharp" ? ui.keyStyleSharp : ui.keyStyleRounded}
-              </label>
-            ))}
-          </fieldset>
+          {variant === "stage" ? (
+          <div
+            className="mv-export"
+            data-capability="midi-export"
+            data-operation="tool-spec"
+            data-state={!recordSupported ? "unsupported" : exportBusy ? "working" : exportMsg ? (exportMsg.kind === "done" ? "done" : "notice") : "idle"}
+          >
+            {recordSupported ? (
+              <>
+                <label className="mv-field" htmlFor="mv-res">
+                  <span className="mv-field-label">{ui.resolutionLabel}</span>
+                  <select id="mv-res" data-tool-input="res" value={res} onChange={(e) => setRes(e.target.value)}>
+                    <option value="640">{ui.resolution360}</option>
+                    <option value="1280">{ui.resolution720}</option>
+                    <option value="1920">{ui.resolution1080}</option>
+                  </select>
+                </label>
+                <label className="mv-field" htmlFor="mv-rlen">
+                  <span className="mv-field-label">{ui.lengthLabel}</span>
+                  <select id="mv-rlen" data-tool-input="rlen" value={rlen} onChange={(e) => setRlen(e.target.value)}>
+                    <option value="full">{ui.lengthFull}</option>
+                    <option value="15">{ui.length15}</option>
+                    <option value="30">{ui.length30}</option>
+                    <option value="60">{ui.length60}</option>
+                  </select>
+                </label>
+                <button type="button" className="mv-btn mv-record" onClick={startExport} aria-busy={exportBusy}>
+                  {ui.recordWebm}
+                </button>
+              </>
+            ) : (
+              <p className="mv-export-msg">{ui.exportUnsupported}</p>
+            )}
+            {exportMsg ? (
+              <p className="mv-export-msg" data-tool-output={exportMsg.kind} role="status">
+                {exportMsg.text}
+                {exportMsg.href ? (
+                  <a className="mv-export-link" href={exportMsg.href}>{ui.seePlans}</a>
+                ) : null}
+                {exportMsg.url ? (
+                  <a className="mv-export-link" href={exportMsg.url} download="midi-visualizer.webm">{ui.downloadWebm}</a>
+                ) : null}
+              </p>
+            ) : null}
+          </div>
+          ) : null}
         </div>
       </details>
+
+      <p className="mv-credit">{ui.demoCredit}</p>
 
     </section>
 
