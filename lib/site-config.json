@@ -682,5 +682,8 @@
       "google_sign_in"
     ],
     "reviewPricing": true
+  },
+  "analyticsTags": {
+    "ga4": "G-HSCCC75N2V"
   }
 }
