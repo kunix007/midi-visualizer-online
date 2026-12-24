@@ -146,11 +146,12 @@ button {
   color: var(--text-muted);
 }
 
-/* Skip link: hidden until keyboard focus, then lands inside the gutter. */
+/* Skip link: hidden above the page until keyboard focus, then lands inside
+   the gutter. Left edge stays inside the container at every width. */
 .ss-skip {
   position: absolute;
-  left: -100vw;
-  top: 8px;
+  left: 16px;
+  top: -64px;
   z-index: 60;
   background: var(--surface-alt);
   color: var(--text);
@@ -158,10 +159,11 @@ button {
   text-decoration: none;
   padding: 12px 20px;
   border-radius: 0 0 var(--radius) 0;
+  transition: top 0.15s ease;
 }
 
 .ss-skip:focus-visible {
-  left: 16px;
+  top: 8px;
 }
 
 /* ---------------------------------------------------------------- chrome */
@@ -1192,11 +1194,11 @@ button {
 
 @media (max-width: 700px) {
   .mv-page {
-    padding: 20px 16px 56px;
+    padding: 20px 0 56px;
   }
 
   .mv-legal {
-    padding: 24px 16px 56px;
+    padding: 24px 0 56px;
   }
 
   .mv-plans {
