@@ -1,0 +1,134 @@
+{
+  "title": "Pricing – MIDI Visualizer Online",
+  "description": "Watch and play free. The Creator plan, $5 a month or $50 a year, adds watermark-free video export: 60 exports a month, up to 20 minutes each. Cancel anytime.",
+  "h1": "MIDI Visualizer Online pricing",
+  "heroText": "Watching and playing MIDI files is free for everyone, with no account. The Creator plan is for people who take the picture further: it sells recorded, watermark-free video export for use in your own videos.",
+  "ctas": [
+    {
+      "label": "Start using the free tool",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Get Creator monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "creator",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Creator yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "creator-annual",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "One free tier, one paid plan, billed monthly or yearly.",
+      "items": [
+        {
+          "title": "Free — for watching and listening",
+          "body": "$0. The full visualizer: falling notes, piano keyboard and spectrum, seek, speed, volume, loop and per-track mute and solo. No sign-up needed."
+        },
+        {
+          "title": "Creator — for people who export video",
+          "body": "$5 a month. Adds recorded, watermark-free video export of the visualization: 60 exports per month, each up to 20 minutes. Cancel anytime."
+        },
+        {
+          "title": "Creator yearly — same plan, two months free",
+          "body": "$4.17 a month, billed $50 yearly. Save 17% against monthly billing. Same 60 exports a month, up to 20 minutes each."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What differs between the plans",
+      "body": "Only export differs; the visualizer itself is the same on both.",
+      "table": {
+        "caption": "Free and Creator side by side, with SeeMusic PRO for reference",
+        "columns": [
+          "Free",
+          "Creator",
+          "SeeMusic PRO (desktop app)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Max length per export",
+              "—",
+              "20 minutes"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "row-length",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://seemusicapp.com/pricing"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Short answers about paying and cancelling."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel Creator?",
+      "answer": "Yes, anytime. You keep the paid features until the end of the period you have paid for, and nothing bills after that."
+    },
+    {
+      "question": "What counts as an export?",
+      "answer": "One recorded video file of the visualization, up to 20 minutes long. The Creator plan includes 60 of these per month."
+    },
+    {
+      "question": "Do unused exports roll over?",
+      "answer": "No. The 60 monthly exports reset at the start of each billing period and unused ones do not carry over."
+    },
+    {
+      "question": "What about tax?",
+      "answer": "The hosted checkout shows any tax that applies to your country before you pay. The price on this page is before tax."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "If the Creator plan is not working as described on this page, write to us through the contact form. Eligibility, process and timing are set out on the refund policy page."
+    },
+    {
+      "question": "How does this compare with paid piano visualizer software?",
+      "answer": "The main difference above is export price and installation: SeeMusic PRO costs $9.99 a month as a desktop app (as of 24 Dec 2026), while Creator runs in your browser at $5 a month. This site is independent and not affiliated with SeeMusic."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I cancel Creator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime. You keep the paid features until the end of the period you have paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What counts as an export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One recorded video file of the visualization, up to 20 minutes long; the Creator plan includes 60 per month."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "MIDI Visualizer Online",
+  "short_name": "MIDI Visualizer Online",
+  "description": "Drop in a MIDI file and watch falling piano notes play instantly in your browser. Free, no sign-up, and your files never leave your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0c1220",
+  "theme_color": "#0c1220",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

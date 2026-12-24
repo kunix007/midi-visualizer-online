@@ -1,0 +1,28 @@
+{
+  "title": "Cookie Policy – MIDI Visualizer Online",
+  "description": "What cookies MIDI Visualizer Online sets, why almost none are needed when your MIDI files never leave your device, and how to clear them in your browser.",
+  "h1": "Cookie policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "Cookies this site sets",
+      "body": "MIDI Visualizer Online sets as few cookies as the site can run on. The site carries no advertising cookies, no cross-site tracking cookies and no cookie banners to click through, because there is nothing to consent to beyond the site working at all."
+    },
+    {
+      "id": "why-few",
+      "title": "Why the tool needs almost none",
+      "body": "The reason is how the tool works. When you open a MIDI file viewer page here, the file is read on your device: the parsing, the falling-notes rendering and the MIDI playback all happen in your browser, and the file is never uploaded to a server. Your choices, such as the playback speed or the volume you last used, live in your browser's local storage, not in a cookie, and they stay on your device."
+    },
+    {
+      "id": "controlling",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you block or delete cookies in its settings. If you clear all site data, any preferences the site has stored for you are removed too, and the tool simply starts fresh next time. Nothing about your MIDI files is affected, because no copy of them was ever stored here."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

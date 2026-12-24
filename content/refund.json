@@ -1,0 +1,33 @@
+{
+  "title": "Refund Policy – MIDI Visualizer Online",
+  "description": "How to cancel the Creator plan, when to ask for a refund through the contact form, and what MIDI Visualizer Online needs from you to process one.",
+  "h1": "Refund policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "What you are buying",
+      "body": "The Creator plan is the site's paid tier. It costs $5 a month or $50 a year and unlocks video export of the visualization: up to 60 exports per month, each up to 20 minutes long. What the free tool shows on screen — the falling notes, the virtual piano keyboard, the spectrum, the soundfont playback — is what the export records."
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "You can cancel a subscription at any time from your payment provider's account page. Cancelling stops future charges; the plan stays active until the end of the period you have already paid for, and the exports left in it remain usable until then."
+    },
+    {
+      "id": "requests",
+      "title": "How to ask for a refund",
+      "body": "Send a message through the form on the contact page. Include the email address you paid with and the date of the charge, and say briefly what went wrong — for example an export that failed partway, or a 3d view that would not render on your device. Requests within 14 days of a first payment are normally refunded in full. Refunds after heavy use of the month's export quota, or for a second billing period you forgot to cancel, are decided case by case."
+    },
+    {
+      "id": "not-covered",
+      "title": "What refunds do not cover",
+      "body": "A refund does not remove exports you have already downloaded, and it does not apply to plans bought at a discount outside this site. If the tool fails on a file you paid to export, that is exactly the kind of message to send: describe the file and what you expected, and it will be fixed or refunded."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

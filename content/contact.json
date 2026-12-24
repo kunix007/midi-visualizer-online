@@ -1,0 +1,36 @@
+{
+  "title": "Contact – MIDI Visualizer Online",
+  "description": "Write to the site through the message form: a file that will not open, a result that looks wrong, a billing or privacy question.",
+  "h1": "Contact",
+  "heroText": "The message form below is the way to reach this site. Write in English or any language you like; the owner reads every message.",
+  "ctas": [
+    {
+      "label": "Write to us below",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Anything about the tool or your account. Each message needs a little context so it can be acted on.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Describe the input and the result you expected — for example, a tempo shown differently than your file's own display."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "This site has no customer support that goes beyond its own pages. We cannot recover files you did not save, produce sheet music or MIDI files for you, or help with third-party software such as Synthesia or SeeMusic."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact"
+  }
+}

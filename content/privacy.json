@@ -1,0 +1,44 @@
+{
+  "title": "Privacy Policy — MIDI Visualizer Online",
+  "description": "Privacy Policy for MIDI Visualizer Online: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for MIDI Visualizer Online. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: what a visitor gives the tool (files, text, selections), which stays in the visitor's own browser; account data, when a visitor signs in (an email address); payment records, held by the payment provider; and aggregate site events, which carry no identifiers.",
+      "items": [
+        {
+          "title": "Your files",
+          "body": "MIDI files you open are parsed and played inside your browser. They are never sent to a server and never stored by this site."
+        },
+        {
+          "title": "Account email",
+          "body": "If you sign in, this site stores the email address your sign-in provider returns, so the site can recognise your plan. You can ask for it to be deleted through the contact form."
+        },
+        {
+          "title": "Payment records",
+          "body": "Payments are handled by the payment provider. This site keeps a record of which plan an account holds, not card numbers."
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "Only the cookies sign-in and checkout need. No advertising or tracking cookies. To withdraw consent, clear this site's cookies in your browser."
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and contact",
+      "body": "You can ask what we hold about you, ask for a correction or deletion, or raise a concern through the contact form. Where your home law gives you stronger rights, it applies."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-24"
+  }
+}

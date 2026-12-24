@@ -1,0 +1,160 @@
+{
+  "title": "MIDI Visualizer Online – Free, No Sign-Up, Files Stay on Your Device",
+  "description": "Drop in a .mid file and watch falling notes over a piano, with tempo, key, duration and track count shown instantly. Free, no sign-up, and your file never leaves your device.",
+  "h1": "MIDI Visualizer Online",
+  "heroText": "Drop a .mid file onto the visualizer and it starts right away: falling notes over a piano keyboard, a live spectrum, and the file's tempo, key, duration and track count shown above the keys. Everything runs in your browser. No sign-up, no upload, free — your file never leaves your device.",
+  "ctas": [
+    {
+      "label": "Drop in a MIDI file",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid plan adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, none of them needing an account. The whole job happens on this page.",
+      "steps": [
+        {
+          "title": "Pick a MIDI file",
+          "body": "Drag a .mid file onto the page, or click to choose one from your device. The visualizer reads its tempo, key, duration and track count before anything plays."
+        },
+        {
+          "title": "Watch the falling notes",
+          "body": "The piano visualizer draws notes falling toward a keyboard in time with midi playback, and a spectrum shows each instrument's share of the sound."
+        },
+        {
+          "title": "Shape the playback",
+          "body": "Seek anywhere, change speed and volume, loop a passage, and mute or solo individual tracks to hear one hand or one instrument on its own."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "What people use it for",
+      "body": "One job: see and hear what is inside a MIDI file, right now, on any computer.",
+      "items": [
+        {
+          "title": "Piano cover visuals",
+          "body": "Creators put the falling-notes picture behind piano covers and tutorial-style videos. For recorded, watermark-free video export, the Creator plan adds that on top."
+        },
+        {
+          "title": "A quick midi playback check",
+          "body": "Downloaded a .mid file and not sure what is in it? Play it here and hear every track separately before you commit to it in your own project."
+        },
+        {
+          "title": "Teaching and rehearsal prep",
+          "body": "Slow a passage down, loop it, and solo the left-hand track. The file stays on your device the whole time."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What it does not do",
+      "body": "The free tool is a viewer and player, and it is honest about its edges.",
+      "items": [
+        {
+          "title": "MIDI files only",
+          "body": "It reads standard .mid files. MP3, WAV and MusicXML are not accepted — the visualizer works from note data, not audio."
+        },
+        {
+          "title": "A recent browser",
+          "body": "Playback uses your browser's built-in audio engine, so you need a recent Chrome, Edge, Firefox or Safari. Very old browsers cannot play the file."
+        },
+        {
+          "title": "No video export yet",
+          "body": "The free page plays, it does not record. Recorded video export is what the Creator plan sells."
+        },
+        {
+          "title": "No editing or sheet music",
+          "body": "This is not a MIDI editor and it does not produce printable notation. If a file fails to open, tell us through the contact form and include the file."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "Questions this page has not answered yet."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this MIDI visualizer really free?",
+      "answer": "Yes. Watching the visualization and playing the file back costs nothing, and there is no registration required. The site's only paid product is the Creator plan, which sells recorded, watermark-free video export for $5 a month."
+    },
+    {
+      "question": "Do my files get uploaded anywhere?",
+      "answer": "No. The tool parses and plays the file inside your own browser, so nothing is sent to a server. You can load it with your network disconnected and it still works. Details are on the privacy page."
+    },
+    {
+      "question": "What is a MIDI visualizer, in plain words?",
+      "answer": "It turns a MIDI file — a file that stores which notes are played and when — into a moving picture: notes fall onto a piano keyboard in time with the music. Synthesia-style piano visualizer videos are made this way."
+    },
+    {
+      "question": "Can I change how it looks?",
+      "answer": "The free page draws falling notes, a keyboard and a live spectrum. Selectable visualizer themes are part of the paid direction and are not on this page yet."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "It runs in a mobile browser, but it is built for a desktop screen: the keyboard, the seek bar and per-track controls are much easier to use with a mouse. On a phone, expect a smaller picture and touch-friendly but crowded controls."
+    },
+    {
+      "question": "A file will not open. What now?",
+      "answer": "Some .mid files use formats or extra data the parser cannot read. Try a standard General MIDI file first. If yours still fails, use the contact form and say what the file is and what happened."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "MIDI Visualizer Online",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "description": "Free browser MIDI visualizer: falling notes over a piano with playback controls. Files never leave the device.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Creator",
+            "price": "5.00",
+            "priceCurrency": "USD",
+            "description": "Monthly plan with 60 video exports per month, up to 20 minutes each."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this MIDI visualizer really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Watching the visualization and playing the file back costs nothing, and there is no registration required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do my files get uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool parses and plays the file inside your own browser, so nothing is sent to a server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
