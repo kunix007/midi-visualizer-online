@@ -751,7 +751,7 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
   // ---- render ----------------------------------------------------------
 
   const ready = phase === "success" && parsed !== null;
-  const playLabel = !ready ? ui.addFileCta : playing ? ui.pauseCta : ui.playCta;
+  const playLabel = playing ? ui.pauseCta : ui.playCta;
   const meta = ready && parsed
     ? [
         { label: ui.tempoLabel, value: formatTempo(parsed.tempoBpm), unit: ui.bpmUnit },
@@ -916,6 +916,7 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
         </div>
       ) : null}
 
+      {ready ? (
       <div className="mv-transport">
         <button
           type="button"
@@ -946,6 +947,7 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
           </span>
         </div>
       </div>
+      ) : null}
 
       <div className="mv-tweaks">
         <label className="mv-range" htmlFor="mv-speed">

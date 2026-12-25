@@ -797,6 +797,7 @@
     }
   ],
   "footerNote": "MIDI Visualizer Online is an independent site. It is not affiliated with BitMidi, Miditor or any MIDI library. Playback stays in your browser. Export allowances are the ones on the pricing page.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -805,7 +806,6 @@
     ],
     "reviewPricing": true
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-HSCCC75N2V"
   }
