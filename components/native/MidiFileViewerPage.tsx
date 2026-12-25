@@ -65,7 +65,7 @@ export default function MidiFileViewerPage() {
           title={primaryCta ? primaryCta.label : "Open a MIDI file"}
           line="Nothing to install: the viewer runs on this page, reads the file in your browser and keeps it on your device."
           action={
-            <a className="mv-primary mv-closing-cta" href="#tool">
+            <a className="mv-primary" href="#tool">
               {primaryCta ? primaryCta.label : "Open a MIDI file"}
             </a>
           }
