@@ -6,481 +6,339 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "MIDI Visualizer Online – Free Falling Piano Notes in Your Browser",
-    "description": "Drop in a MIDI file and watch falling piano notes play in your browser, free and with no sign-up. Paid plans record the animation to a WebM video.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "MIDI Visualizer",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "f046ba8ec785f089b47341faa2250b927912747fd03dbb6956f6c2dd57966f76",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:ec54882db02e9346aaf30bb8028de543d9b307f18ac36c37ec79fd4b888f0511",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "MIDI Visualizer Online Pricing – Export Plans from $6",
-    "description": "Watch falling piano notes free in your browser. Export WebM video with the Creator plan or a one-time Export Pack. Prices, limits and cancellation.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "7dde22aa841e8b189af369b1dca5f9ae8fedb6101467e0d2c83fe3d83c0bc00f",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:3ddd7a28107878c772097ac405d2acfefcee1318fd0ed235357ecd2480fc3a83",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/midi-file-viewer/",
-    "contentKey": "midi-file-viewer",
-    "title": "MIDI File Viewer Online – Tracks, Notes & Tempo",
-    "description": "Open any MIDI file online and read its tempo, key, duration and track count in your browser. No upload, no sign-up — then watch it play on the homepage tool.",
-    "index": true,
-    "canonical": "/midi-file-viewer/",
-    "navLabel": "MIDI File Viewer",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/midi-file-viewer/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "8eb0c1339628fb814fb848f61c285665a3e64ce04946bd8fb9a5320dca916541",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:7b898788bb786b8a2f5d93c314f7735a8f481ddd556b254c94df493a909bced1",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact – MIDI Visualizer Online",
-    "description": "Write to MIDI Visualizer Online about a result that looks wrong, a missing feature, a billing question or a privacy request.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9a6f6f3945ba3eae03350d6db734178879d3870e3df3d076ce572fc697c7e475",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:78c59fad916582839d5b6a450123e55a8aecbe1de69abfe882fcd77fee374454",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – MIDI Visualizer Online",
-    "description": "How MIDI Visualizer Online handles your MIDI files, exports, form messages and browser data.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:1ba1df2efee0917b5a00a3ae4933c4f1b0a4b7490836ac177fba65a1e69b06b7",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – MIDI Visualizer Online",
-    "description": "The terms for using MIDI Visualizer Online: the free visualizer, paid export plans, acceptable use and your rights to your files.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:be2eda6ebae8f919815ba14535bb26d77324d280e8548dd4986d23019e06018b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy – MIDI Visualizer Online",
-    "description": "The cookies and local browser data MIDI Visualizer Online uses, and how to clear them.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:bc3a0c24302e8989d8fd977521376010e2d7ad779eae454e9b71344a0580d8c6",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refunds & Cancellation – MIDI Visualizer Online",
-    "description": "How to cancel the Creator plan and how refunds work for subscriptions and Export Packs.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:3db56b55ac92fd2d0075602af2433aefb916b1e8e6800714f5580954c21eb1b0",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "MIDI Visualizer Online – Free Falling Piano Notes in Your Browser",
+      "description": "Drop in a MIDI file and watch falling piano notes play in your browser, free and with no sign-up. Paid plans record the animation to a WebM video.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "MIDI Visualizer",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "f046ba8ec785f089b47341faa2250b927912747fd03dbb6956f6c2dd57966f76",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:ec54882db02e9346aaf30bb8028de543d9b307f18ac36c37ec79fd4b888f0511",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "MIDI Visualizer Online Pricing – Export Plans from $6",
+      "description": "Watch falling piano notes free in your browser. Export WebM video with the Creator plan or a one-time Export Pack. Prices, limits and cancellation.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "7dde22aa841e8b189af369b1dca5f9ae8fedb6101467e0d2c83fe3d83c0bc00f",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:3ddd7a28107878c772097ac405d2acfefcee1318fd0ed235357ecd2480fc3a83",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/midi-file-viewer/",
+      "contentKey": "midi-file-viewer",
+      "title": "MIDI File Viewer Online – Tracks, Notes & Tempo",
+      "description": "Open any MIDI file online and read its tempo, key, duration and track count in your browser. No upload, no sign-up — then watch it play on the homepage tool.",
+      "index": true,
+      "canonical": "/midi-file-viewer/",
+      "navLabel": "MIDI File Viewer",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/midi-file-viewer/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8eb0c1339628fb814fb848f61c285665a3e64ce04946bd8fb9a5320dca916541",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7b898788bb786b8a2f5d93c314f7735a8f481ddd556b254c94df493a909bced1",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact – MIDI Visualizer Online",
+      "description": "Write to MIDI Visualizer Online about a result that looks wrong, a missing feature, a billing question or a privacy request.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9a6f6f3945ba3eae03350d6db734178879d3870e3df3d076ce572fc697c7e475",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:78c59fad916582839d5b6a450123e55a8aecbe1de69abfe882fcd77fee374454",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – MIDI Visualizer Online",
+      "description": "How MIDI Visualizer Online handles your MIDI files, exports, form messages and browser data.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:1ba1df2efee0917b5a00a3ae4933c4f1b0a4b7490836ac177fba65a1e69b06b7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – MIDI Visualizer Online",
+      "description": "The terms for using MIDI Visualizer Online: the free visualizer, paid export plans, acceptable use and your rights to your files.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:be2eda6ebae8f919815ba14535bb26d77324d280e8548dd4986d23019e06018b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – MIDI Visualizer Online",
+      "description": "The cookies and local browser data MIDI Visualizer Online uses, and how to clear them.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:bc3a0c24302e8989d8fd977521376010e2d7ad779eae454e9b71344a0580d8c6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refunds & Cancellation – MIDI Visualizer Online",
+      "description": "How to cancel the Creator plan and how refunds work for subscriptions and Export Packs.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3db56b55ac92fd2d0075602af2433aefb916b1e8e6800714f5580954c21eb1b0",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    }
+  ],
   "nav": [
-  {
-    "label": "MIDI Visualizer",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "MIDI File Viewer",
-    "href": "/midi-file-viewer/"
-  }
-],
+    {
+      "label": "MIDI Visualizer",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "MIDI File Viewer",
+      "href": "/midi-file-viewer/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#0e1a33",
-  "surface": "#162544",
-  "text": "#f4f1ea",
-  "accent": "#e8c56b",
-  "font": "Source Sans 3, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "stage first, reading column under it",
-  "navigationModel": "mark and name left, four links grouped, account quiet on the",
-  "heroComposition": "one compact title line, then one stage card filling the widt",
-  "radiusFamily": "10px on the stage, 8px on controls",
-  "buttonGeometry": "flat 48px rectangles; only the current action is solid gold",
-  "surfaceTreatment": "depth by lightness only: midnight field #0e1a33, one stage c",
-  "backgroundTexture": "none",
-  "dataDisplay": "four facts on one row above the keys: tempo, key, duration,",
-  "iconLanguage": "no icon set; the falling bar is the only mark",
-  "sectionSequence": [
-    "stage",
-    "how",
-    "free-vs-paid",
-    "who",
-    "faq",
-    "close"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "note bars fall onto the keys",
-    "progress bar fills across the stage while the file parses"
-  ],
-  "typeScale": 1.25,
-  "headingWeight": 650,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#0e1a33",
     "surface": "#162544",
     "text": "#f4f1ea",
     "accent": "#e8c56b",
-    "secondary": "#7fd0c8",
-    "gradient": {
-      "angle": 165,
-      "from": "#282f3a",
-      "to": "#4f4d44"
+    "font": "Source Sans 3, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "stage first, reading column under it",
+    "navigationModel": "mark and name left, four links grouped, account quiet on the",
+    "heroComposition": "one compact title line, then one stage card filling the widt",
+    "radiusFamily": "10px on the stage, 8px on controls",
+    "buttonGeometry": "flat 48px rectangles; only the current action is solid gold",
+    "surfaceTreatment": "depth by lightness only: midnight field #0e1a33, one stage c",
+    "backgroundTexture": "none",
+    "dataDisplay": "four facts on one row above the keys: tempo, key, duration,",
+    "iconLanguage": "no icon set; the falling bar is the only mark",
+    "sectionSequence": [
+      "stage",
+      "how",
+      "free-vs-paid",
+      "who",
+      "faq",
+      "close"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "note bars fall onto the keys",
+      "progress bar fills across the stage while the file parses"
+    ],
+    "typeScale": 1.25,
+    "headingWeight": 650,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#0e1a33",
+      "surface": "#162544",
+      "text": "#f4f1ea",
+      "accent": "#e8c56b",
+      "secondary": "#7fd0c8",
+      "gradient": {
+        "angle": 165,
+        "from": "#282f3a",
+        "to": "#4f4d44"
+      },
+      "font": "Source Sans 3, sans-serif",
+      "headingFont": "Syne, sans-serif"
     },
-    "font": "Source Sans 3, sans-serif",
-    "headingFont": "Syne, sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "One compact title line, nothing above the stage",
-    "tool": "One stage card filling the width: drop zone, falling notes a",
-    "actions": "One closing action, the tool's own verb, linking to #tool",
-    "statusStrip": "Four facts stacked, one per line, never over the keys",
-    "cards": "Quiet sheets one lightness step from the ground, no icons"
-  },
-  "aestheticDirection": "midnight piano stage",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.1,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "One compact title line, nothing above the stage",
+      "tool": "One stage card filling the width: drop zone, falling notes a",
+      "actions": "One closing action, the tool's own verb, linking to #tool",
+      "statusStrip": "Four facts stacked, one per line, never over the keys",
+      "cards": "Quiet sheets one lightness step from the ground, no icons"
     },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.6,
-      "distance": 1,
-      "ease": "cubic-bezier(0.2,0.6,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Eighty-eight keys, and the notes fall onto them.",
-    "lede": "Drop in a MIDI file and watch falling piano notes play in your browser, with no sign-up."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "midnight piano stage",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.1,
+        "section": 1.2
       },
-      {
-        "type": "hero",
-        "variant": "one compact title line, nothing between it and the stage"
-      },
-      {
-        "type": "tool",
-        "variant": "one stage card filling the width: drop zone, then the fallin",
-        "emphasis": "lead",
-        "capability": "midi-stage"
-      },
-      {
-        "type": "prose",
-        "source": "how-it-works"
-      },
-      {
-        "type": "steps",
-        "source": "how-it-works"
-      },
-      {
-        "type": "prose",
-        "source": "free-vs-paid"
-      },
-      {
-        "type": "cards",
-        "variant": "three quiet sheets, no icons",
-        "source": "who-uses-it"
-      },
-      {
-        "type": "faq",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "one closing action, the tool verb, linking to #tool",
-        "source": "faq"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0.6,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/midi-file-viewer/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact title line",
-          "source": "file-inspector"
-        },
-        {
-          "type": "tool",
-          "variant": "inspector preset: meta row leads, stage still plays",
-          "capability": "midi-stage"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-inspect"
-        },
-        {
-          "type": "prose",
-          "source": "viewer-vs-visualizer"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "one closing action linking to #tool"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Eighty-eight keys, and the notes fall onto them.",
+      "lede": "Drop in a MIDI file and watch falling piano notes play in your browser, with no sign-up."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one outcome line and the billing toggle",
-          "source": "intro"
-        },
-        {
-          "type": "cards",
-          "variant": "plan cards side by side, recommended band in accent",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "trust"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "write-about"
-        },
-        {
-          "type": "prose",
-          "source": "cannot-help"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -528,259 +386,427 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/midi-file-viewer/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line",
+            "source": "file-inspector"
+          },
+          {
+            "type": "tool",
+            "variant": "inspector preset: meta row leads, stage still plays",
+            "capability": "midi-stage"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-inspect"
+          },
+          {
+            "type": "prose",
+            "source": "viewer-vs-visualizer"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing action linking to #tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one outcome line and the billing toggle",
+            "source": "intro"
+          },
+          {
+            "type": "cards",
+            "variant": "plan cards side by side, recommended band in accent",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "write-about"
+          },
+          {
+            "type": "prose",
+            "source": "cannot-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line, nothing between it and the stage"
+          },
+          {
+            "type": "tool",
+            "variant": "one stage card filling the width: drop zone, then the fallin",
+            "emphasis": "lead",
+            "capability": "midi-stage"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "prose",
+            "source": "free-vs-paid"
+          },
+          {
+            "type": "cards",
+            "variant": "three quiet sheets, no icons",
+            "source": "who-uses-it"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing action, the tool verb, linking to #tool",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "midi-stage",
-    "title": "Falling-notes stage",
-    "jtbd": "Parse a visitor's .mid file in the browser, show its tempo, key, duration and track count, and play a falling-notes piano visualization with keyboard and spectrum layers, seek, speed, volume, loop and per-track mute/solo.",
-    "inputs": [
-      {
-        "id": "mf",
-        "kind": "file",
-        "label": "MIDI file",
-        "required": true,
-        "typical": {
-          "kind": "instrumental",
-          "content": "short piano MIDI"
-        }
-      }
-    ],
-    "output": {
-      "label": "Falling-notes stage",
-      "description": "Tempo, key, duration and track count on one row above an 88-key keyboard, with colored note bars falling onto the keys and a spectrum strip under them."
-    },
-    "acceptance": [
-      {
-        "id": "basic",
-        "given": {},
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "files": {
-          "mf": {
-            "name": "sample.txt",
-            "mimeType": "text/plain",
-            "base64": "c2FtcGxlIHRleHQ="
+    {
+      "id": "midi-stage",
+      "title": "Falling-notes stage",
+      "jtbd": "Parse a visitor's .mid file in the browser, show its tempo, key, duration and track count, and play a falling-notes piano visualization with keyboard and spectrum layers, seek, speed, volume, loop and per-track mute/solo.",
+      "inputs": [
+        {
+          "id": "mf",
+          "kind": "file",
+          "label": "MIDI file",
+          "required": true,
+          "typical": {
+            "kind": "instrumental",
+            "content": "short piano MIDI"
           }
         }
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The file is parsed in the browser and never uploaded."
-  },
-  {
-    "id": "midi-export",
-    "title": "Record WebM",
-    "jtbd": "Record the visualization canvas to a downloadable WebM video entirely in the visitor's browser with no upload, at the resolution and length the visitor's plan allows.",
-    "inputs": [
-      {
-        "id": "res",
-        "kind": "select",
-        "label": "Resolution",
-        "options": [
-          {
-            "value": "640",
-            "label": "640×360"
-          },
-          {
-            "value": "1280",
-            "label": "1280×720"
-          },
-          {
-            "value": "1920",
-            "label": "1920×1080"
-          }
-        ]
+      ],
+      "output": {
+        "label": "Falling-notes stage",
+        "description": "Tempo, key, duration and track count on one row above an 88-key keyboard, with colored note bars falling onto the keys and a spectrum strip under them."
       },
-      {
-        "id": "rlen",
-        "kind": "select",
-        "label": "Length",
-        "options": [
-          {
-            "value": "full",
-            "label": "Full song"
-          },
-          {
-            "value": "15",
-            "label": "15 s"
-          },
-          {
-            "value": "30",
-            "label": "30 s"
-          },
-          {
-            "value": "60",
-            "label": "60 s"
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {},
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "files": {
+            "mf": {
+              "name": "sample.txt",
+              "mimeType": "text/plain",
+              "base64": "c2FtcGxlIHRleHQ="
+            }
           }
-        ]
-      }
-    ],
-    "output": {
-      "label": "WebM file",
-      "description": "A video of the stage at the chosen resolution, capped by the plan."
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The file is parsed in the browser and never uploaded."
     },
-    "acceptance": [
-      {
-        "id": "basic",
-        "given": {
-          "res": "1280",
-          "rlen": "15"
+    {
+      "id": "midi-export",
+      "title": "Record WebM",
+      "jtbd": "Record the visualization canvas to a downloadable WebM video entirely in the visitor's browser with no upload, at the resolution and length the visitor's plan allows.",
+      "inputs": [
+        {
+          "id": "res",
+          "kind": "select",
+          "label": "Resolution",
+          "options": [
+            {
+              "value": "640",
+              "label": "640×360"
+            },
+            {
+              "value": "1280",
+              "label": "1280×720"
+            },
+            {
+              "value": "1920",
+              "label": "1920×1080"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ]
-      }
+        {
+          "id": "rlen",
+          "kind": "select",
+          "label": "Length",
+          "options": [
+            {
+              "value": "full",
+              "label": "Full song"
+            },
+            {
+              "value": "15",
+              "label": "15 s"
+            },
+            {
+              "value": "30",
+              "label": "30 s"
+            },
+            {
+              "value": "60",
+              "label": "60 s"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "WebM file",
+        "description": "A video of the stage at the chosen resolution, capped by the plan."
+      },
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {
+            "res": "1280",
+            "rlen": "15"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Recording uses the canvas in the browser. Quota is checked before recording starts."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Parse a visitor's .mid file in the browser, show its tempo, key, duration and track count, and play a falling-notes piano visualization with keyboard and spectrum layers, seek, speed, volume, loop and per-track mute/solo.",
+      "Record the visualization canvas to a downloadable WebM video entirely in the visitor's browser with no upload, at the resolution and length the visitor's plan allows."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Recording uses the canvas in the browser. Quota is checked before recording starts."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Parse a visitor's .mid file in the browser, show its tempo, key, duration and track count, and play a falling-notes piano visualization with keyboard and spectrum layers, seek, speed, volume, loop and per-track mute/solo.","Record the visualization canvas to a downloadable WebM video entirely in the visitor's browser with no upload, at the resolution and length the visitor's plan allows."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"],"reviewPricing":true},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "f87851d06f250260cfbc3e0a0177bd95e399b647d23bb2ec55df2e187f1e1783",
   "assetPlan": [
-  {
-    "path": "/images/entities/creator-monthly.svg",
-    "subject": "Creator monthly",
-    "purpose": "",
-    "alt": "Creator monthly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "creator-monthly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/creator-yearly.svg",
-    "subject": "Creator yearly",
-    "purpose": "",
-    "alt": "Creator yearly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "creator-yearly",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/export-pack.svg",
-    "subject": "Export Pack",
-    "purpose": "",
-    "alt": "Export Pack",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "export-pack",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/free-tier.svg",
-    "subject": "Free",
-    "purpose": "",
-    "alt": "Free",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "free-tier",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/creator-monthly.svg",
+      "subject": "Creator monthly",
+      "purpose": "",
+      "alt": "Creator monthly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "creator-monthly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/creator-yearly.svg",
+      "subject": "Creator yearly",
+      "purpose": "",
+      "alt": "Creator yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "creator-yearly",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/export-pack.svg",
+      "subject": "Export Pack",
+      "purpose": "",
+      "alt": "Export Pack",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "export-pack",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free-tier.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "free-tier",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#0e1a33;--surface:#162544;--text:#f4f1ea;--accent:#e8c56b;--secondary:#7fd0c8;--on-accent:#1a1408;--line:#2c4068;--radius:10px}html,body{background:var(--background);color:var(--text)}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "midi-stage",
-    "midi-export"
+    "executableCapabilityIds": [
+      "midi-stage",
+      "midi-export"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Syne:wght@650;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap","https://fonts.googleapis.com/css2?family=Syne:wght@650;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "MIDI Visualizer",
-        "href": "/"
-      },
-      {
-        "label": "MIDI File Viewer",
-        "href": "/midi-file-viewer/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "MIDI Visualizer",
+          "href": "/"
+        },
+        {
+          "label": "MIDI File Viewer",
+          "href": "/midi-file-viewer/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "MIDI Visualizer Online is an independent site. It is not affiliated with BitMidi, Miditor or any MIDI library. Playback stays in your browser. Export allowances are the ones on the pricing page.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ],
+    "reviewPricing": true
   },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
-    ]
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-HSCCC75N2V"
   }
-],
-  "footerNote": "MIDI Visualizer Online is an independent site. It is not affiliated with BitMidi, Miditor or any MIDI library. Playback stays in your browser. Export allowances are the ones on the pricing page."
 }
