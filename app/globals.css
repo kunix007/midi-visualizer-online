@@ -1142,11 +1142,16 @@ button {
   gap: 12px;
 }
 
-/* One section rhythm with the home page (.ss-section): the room above each
-   section's content is --ss-section (74px at desktop). .mv-page's 26px flex
-   gap leaves the section half of it on each side. */
+/* One section rhythm with the home page (.ss-section): each section gives its
+   content --ss-section (74px at desktop) of room, and a section that directly
+   follows another takes the previous one's bottom padding as its air, exactly
+   as frame.css does between the home page's sections. */
 .mv-page > section {
-  padding-block: calc((var(--ss-section) - 26px) / 2);
+  padding-block: var(--ss-section);
+}
+
+.mv-page > section + section {
+  padding-block-start: 0;
 }
 
 .mv-page-lede {
