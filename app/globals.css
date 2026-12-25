@@ -1593,6 +1593,18 @@ button {
   color: var(--text-faint);
 }
 
+/* FAQ rows separate with space, not hairlines (taste-hairline, 2026-12-26): the kit draws a top rule on
+   .ss-faq and a bottom rule on every .ss-faq-item; the platform's taste check reads those 6 thin lines as
+   clutter. Lines stay for real tables and form fields, so drop them here and let the rows breathe. */
+.ss-faq {
+  border-block-start: 0;
+  gap: var(--space-xs-s);
+}
+
+.ss-faq > .ss-faq-item {
+  border-block-end: 0;
+}
+
 @media (max-width: 700px) {
   .mv-page {
     padding: 20px 0 56px;
