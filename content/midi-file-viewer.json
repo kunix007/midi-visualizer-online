@@ -31,7 +31,7 @@
         },
         {
           "title": "Note tracks",
-          "body": "Each track's notes listed separately, so you can see which channel carries the melody and which the accompaniment."
+          "body": "Each track listed with its name and note count, so you can tell the melody line from the accompaniment — and mute or solo any track once the file plays."
         },
         {
           "title": "File health",
@@ -50,11 +50,11 @@
         },
         {
           "title": "Read the summary",
-          "body": "Tempo, key, duration and track count appear first. Expand a track to see its notes as they sit in the file."
+          "body": "Tempo, key, duration and track count appear first, followed by the track list with each track's name and note count."
         },
         {
           "title": "Decide what next",
-          "body": "Keep the file, or send it to the visualizer to watch the falling-notes playback with sound."
+          "body": "Keep the file, or open the homepage visualizer and drop the same file in to watch the falling-notes playback with sound."
         }
       ]
     },

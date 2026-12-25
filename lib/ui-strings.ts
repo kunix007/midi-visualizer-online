@@ -54,6 +54,8 @@ export type UiStrings = {
   length60: string;
   recordWebm: string;
   exportNeedsFile: string;
+  exportSampleLoading: string;
+  exportSampleSaved: string;
   exportNeedsPlan: string;
   seePlans: string;
   exportQuotaGone: string;
@@ -72,6 +74,8 @@ export type UiStrings = {
   loopOn: string;
   muteLabel: string;
   soloLabel: string;
+  notesUnit: string;
+  trackFallback: string;
   errNotMidi: string;
   errCantRead: string;
 
@@ -91,6 +95,11 @@ export type UiStrings = {
   notOnSale: string;
   updatedLabel: string;
   backToTool: string;
+  openVisualizer: string;
+  billingLabel: string;
+  billingMonthly: string;
+  billingYearly: string;
+  pricingFaqHeading: string;
 };
 
 export const en: UiStrings = {
@@ -143,6 +152,8 @@ export const en: UiStrings = {
   length60: "60 seconds",
   recordWebm: "Record WebM",
   exportNeedsFile: "Load a MIDI file first, then record.",
+  exportSampleLoading: "No file loaded yet — loading the demo song to record it as a sample…",
+  exportSampleSaved: "Sample recording saved — that was the demo song. Load your own MIDI file and record again for your video.",
   exportNeedsPlan: "Video export is part of the Creator plan or the Export Pack.",
   seePlans: "See plans",
   exportQuotaGone: "This month's video exports are used up. Your allowance resets on the 1st.",
@@ -161,6 +172,8 @@ export const en: UiStrings = {
   loopOn: "Loop",
   muteLabel: "Mute",
   soloLabel: "Solo",
+  notesUnit: "notes",
+  trackFallback: "Track",
   errNotMidi: "That file is not a MIDI file. Choose a .mid file.",
   errCantRead: "This file could not be read. Choose another .mid file.",
 
@@ -173,11 +186,16 @@ export const en: UiStrings = {
   contactSend: "Send message",
   contactSending: "Sending…",
   contactSent: "Message stored. We reply by email.",
-  contactFailed: "The message could not be stored. Try again, or write to the address on this page.",
+  contactFailed: "The message could not be stored. Wait a moment and try again.",
 
   notOnSale: "Not on sale yet — this page describes the plan ahead of launch.",
   updatedLabel: "Last updated",
   backToTool: "Drop in a MIDI file",
+  openVisualizer: "Open the visualizer",
+  billingLabel: "Billing period",
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
+  pricingFaqHeading: "Questions about the plans",
 };
 
 export function uiStringsFor(_lang?: string): UiStrings {

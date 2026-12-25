@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps, all on this page. The tool generates the piano sound on your device with your browser's own audio engine, playing the notes through a built-in piano soundfont — no audio track to download, and nothing to stream. The engine is [Web Audio](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), a sound standard built into every modern browser.",
+      "body": "Three steps, all on this page. The tool generates the piano sound on your device with your browser's own audio engine: each note is synthesized live with Web Audio, so there is no audio track to download and nothing to stream. The engine is [Web Audio](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), a sound standard built into every modern browser.",
       "steps": [
         {
           "title": "Drop in your .mid file",
@@ -72,7 +72,7 @@
     },
     {
       "question": "Is my MIDI file uploaded anywhere?",
-      "answer": "No. The file is parsed and played in your own browser and never leaves your device, and the site keeps no copy. Only the export plans send nothing either: the recorded video is made on your device too. If you want a record of how the tool handles data, read the privacy policy, or [write through the form on the contact page](/contact/)."
+      "answer": "No. The file is parsed and played in your own browser and never leaves your device, and the site keeps no copy. The recorded video is made on your device too: exports upload nothing either. If you want a record of how the tool handles data, read the privacy policy, or [write through the form on the contact page](/contact/)."
     },
     {
       "question": "How do I export the animation as a video?",

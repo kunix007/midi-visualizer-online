@@ -23,7 +23,7 @@
     {
       "id": "timing",
       "title": "How long a refund takes",
-      "body": "Approved refunds are sent back to your original payment method through Stripe. Your bank typically shows them within a few business days, depending on the card."
+      "body": "Approved refunds are sent back to your original payment method through Waffo. Your bank typically shows them within a few business days, depending on the card."
     }
   ],
   "schema": {

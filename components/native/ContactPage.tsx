@@ -40,6 +40,7 @@ export default function ContactPage() {
         body: JSON.stringify({
           message: String(data.get("message") ?? ""),
           email: String(data.get("email") ?? ""),
+          name: String(data.get("name") ?? "").slice(0, 200),
         }),
       });
       if (response.ok) {
@@ -54,6 +55,25 @@ export default function ContactPage() {
   }
 
   const writeCta = content.ctas[0];
+  const writeSections = content.sections.filter((section) => section.id === "write-about");
+  const otherSections = content.sections.filter((section) => section.id !== "write-about");
+
+  const sectionNode = (section: Section) => (
+    <section key={section.id} id={section.id}>
+      <h2>{section.title}</h2>
+      <p>{renderCopy(section.body)}</p>
+      {section.items ? (
+        <div className="mv-legal-items">
+          {section.items.map((item) => (
+            <div key={item.title} className="mv-legal-item">
+              <h3>{item.title}</h3>
+              <p>{renderCopy(item.body)}</p>
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </section>
+  );
 
   return (
     <>
@@ -69,51 +89,45 @@ export default function ContactPage() {
           </p>
         ) : null}
 
-        <form id="contact-form" className="mv-form" data-shipsite-contact onSubmit={onSubmit}>
-          <div className="mv-form-field">
-            <label htmlFor="contact-email">{ui.contactEmail}</label>
-            <input id="contact-email" name="email" type="email" required autoComplete="email" />
-            <p className="mv-form-hint">{ui.contactEmailHint}</p>
-          </div>
-          <div className="mv-form-field">
-            <label htmlFor="contact-message">{ui.contactMessage}</label>
-            <textarea id="contact-message" name="message" rows={6} required />
-            <p className="mv-form-hint">{ui.contactMessageHint}</p>
-          </div>
-          <button
-            type="submit"
-            className="mv-primary mv-form-send"
-            aria-busy={status === "sending"}
-            disabled={status === "sending"}
-          >
-            {status === "sending" ? ui.contactSending : ui.contactSend}
-          </button>
-          <p
-            className={`mv-form-status${status === "sent" ? " is-ok" : status === "failed" ? " is-bad" : ""}`}
-            data-shipsite-status
-            role="status"
-            aria-live="polite"
-          >
-            {status === "sent" ? ui.contactSent : status === "failed" ? ui.contactFailed : ""}
-          </p>
-        </form>
+        <div className="mv-contact-grid">
+          <form id="contact-form" className="mv-form" data-shipsite-contact onSubmit={onSubmit}>
+            <div className="mv-form-field">
+              <label htmlFor="contact-email">{ui.contactEmail}</label>
+              <input id="contact-email" name="email" type="email" required autoComplete="email" />
+              <p className="mv-form-hint">{ui.contactEmailHint}</p>
+            </div>
+            <div className="mv-form-field">
+              <label htmlFor="contact-name">{ui.contactName}</label>
+              <input id="contact-name" name="name" type="text" autoComplete="name" maxLength={200} />
+              <p className="mv-form-hint">{ui.contactNameHint}</p>
+            </div>
+            <div className="mv-form-field">
+              <label htmlFor="contact-message">{ui.contactMessage}</label>
+              <textarea id="contact-message" name="message" rows={6} required />
+              <p className="mv-form-hint">{ui.contactMessageHint}</p>
+            </div>
+            <button
+              type="submit"
+              className="mv-primary mv-form-send"
+              aria-busy={status === "sending"}
+              disabled={status === "sending"}
+            >
+              {status === "sending" ? ui.contactSending : ui.contactSend}
+            </button>
+            <p
+              className={`mv-form-status${status === "sent" ? " is-ok" : status === "failed" ? " is-bad" : ""}`}
+              data-shipsite-status
+              role="status"
+              aria-live="polite"
+            >
+              {status === "sent" ? ui.contactSent : status === "failed" ? ui.contactFailed : ""}
+            </p>
+          </form>
 
-        {content.sections.map((section) => (
-          <section key={section.id} id={section.id}>
-            <h2>{section.title}</h2>
-            <p>{renderCopy(section.body)}</p>
-            {section.items ? (
-              <div className="mv-legal-items">
-                {section.items.map((item) => (
-                  <div key={item.title} className="mv-legal-item">
-                    <h3>{item.title}</h3>
-                    <p>{renderCopy(item.body)}</p>
-                  </div>
-                ))}
-              </div>
-            ) : null}
-          </section>
-        ))}
+          {writeSections.map(sectionNode)}
+        </div>
+
+        {otherSections.map(sectionNode)}
       </main>
       <SiteFooter config={siteConfig} />
     </>

@@ -18,7 +18,7 @@
     {
       "id": "accounts",
       "title": "Accounts and payments",
-      "body": "The free visualizer needs no sign-up. If you buy a plan, our payment processor Stripe handles your card details and never shares them with this site. We see only the purchase record needed to give you your exports."
+      "body": "The free visualizer needs no sign-up. If you buy a plan, our payment processor Waffo handles your card details and never shares them with this site. We see only the purchase record needed to give you your exports."
     },
     {
       "id": "local",

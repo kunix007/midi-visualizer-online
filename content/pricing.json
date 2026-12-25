@@ -125,7 +125,7 @@
     {
       "id": "trust",
       "title": "Trust",
-      "body": "Payments are processed by Stripe with verified payment methods. Card details never reach this site."
+      "body": "When buying is switched on, a purchase happens at the hosted checkout of [Waffo](https://waffo.com), the payment provider this site sells through: card details are entered there, and never reach this site or its server. A purchase that did not work the way this page describes is refunded — see [Refunds & Cancellation](/refund/)."
     }
   ],
   "faq": [
@@ -143,7 +143,7 @@
     },
     {
       "question": "Do I need an account to use the visualizer?",
-      "answer": "No. Watching the falling-notes visualization, changing playback speed, muting note tracks and using the keyboard shortcuts all work without any sign-up. An account is only needed when you buy exports."
+      "answer": "No. Watching the falling-notes visualization, changing playback speed, looping and muting or soloing note tracks all work without any sign-up. An account is only needed when you buy exports."
     },
     {
       "question": "What format do exports come in?",

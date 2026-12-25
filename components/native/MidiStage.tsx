@@ -65,6 +65,15 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
   const [exportBusy, setExportBusy] = useState(false);
   const [exportMsg, setExportMsg] = useState<ExportMsg | null>(null);
   const [recordSupported, setRecordSupported] = useState(true);
+  const exportState = !recordSupported
+    ? "error"
+    : exportBusy
+      ? "working"
+      : exportMsg
+        ? exportMsg.kind === "done"
+          ? "success"
+          : "error"
+        : "idle";
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -453,20 +462,20 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
     [loadInto],
   );
 
+  const loadDemoInto = useCallback(async () => {
+    const res = await fetch("/demo/entertainer.mid");
+    if (!res.ok) throw new Error("demo-missing");
+    await loadInto(new File([await res.blob()], "the-entertainer.mid", { type: "audio/midi" }), true);
+  }, [loadInto]);
+
   const loadDemo = useCallback(() => {
     setPhase("working");
-    fetch("/demo/entertainer.mid")
-      .then((res) => {
-        if (!res.ok) throw new Error("demo-missing");
-        return res.blob();
-      })
-      .then((blob) => loadInto(new File([blob], "the-entertainer.mid", { type: "audio/midi" }), true))
-      .catch(() => {
-        setErr(ui.errCantRead);
-        setErrCode("corrupt");
-        setPhase(parsedRef.current ? "success" : "error");
-      });
-  }, [loadInto, ui.errCantRead]);
+    loadDemoInto().catch(() => {
+      setErr(ui.errCantRead);
+      setErrCode("corrupt");
+      setPhase(parsedRef.current ? "success" : "error");
+    });
+  }, [loadDemoInto, ui.errCantRead]);
 
   // ---- settings changes ----------------------------------------------
 
@@ -514,7 +523,21 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
     };
   }, []);
 
-  const recordVideo = useCallback(async (): Promise<string> => {
+  const waitForCanvas = useCallback(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const t0 = performance.now();
+        const tick = () => {
+          if (canvasRef.current) return resolve();
+          if (performance.now() - t0 > 4000) return reject(new Error("missing"));
+          setTimeout(tick, 50);
+        };
+        tick();
+      }),
+    [],
+  );
+
+  const recordVideo = useCallback(async (maxSeconds?: number): Promise<string> => {
     const canvas = canvasRef.current;
     const parsedNow = parsedRef.current;
     if (!canvas || !parsedNow) throw new Error("missing");
@@ -554,36 +577,40 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
     setPlaying(true);
     startLoop();
     rec.start(1000);
-    const total = rlen === "full" ? Math.min(parsedNow.duration, 1200) : Number(rlen);
-    const t0 = performance.now();
-    await new Promise<void>((resolve) => {
-      const iv = window.setInterval(() => {
-        const elapsed = (performance.now() - t0) / 1000;
-        setExportMsg({ kind: "working", text: `${ui.exportWorking} ${formatDuration(Math.min(elapsed, total))} / ${formatDuration(total)}` });
-        if (elapsed >= total || !playingRef.current) {
-          window.clearInterval(iv);
-          resolve();
-        }
-      }, 250);
-    });
-    if (rec.state !== "inactive") rec.stop();
-    await stopped;
-    captureRef.current = null;
-    dprRef.current = window.devicePixelRatio || 1;
-    canvas.width = prevW;
-    canvas.height = prevH;
+    const fullLen = rlen === "full" ? Math.min(parsedNow.duration, 1200) : Number(rlen);
+    const total = maxSeconds != null ? Math.min(fullLen, maxSeconds) : fullLen;
     try {
-      engine.master.disconnect(recDest);
-    } catch {
-      /* not connected */
+      const t0 = performance.now();
+      await new Promise<void>((resolve) => {
+        const iv = window.setInterval(() => {
+          const elapsed = (performance.now() - t0) / 1000;
+          setExportMsg({ kind: "working", text: `${ui.exportWorking} ${formatDuration(Math.min(elapsed, total))} / ${formatDuration(total)}` });
+          if (elapsed >= total || !playingRef.current) {
+            window.clearInterval(iv);
+            resolve();
+          }
+        }, 250);
+      });
+      if (rec.state !== "inactive") rec.stop();
+      await stopped;
+    } finally {
+      captureRef.current = null;
+      dprRef.current = window.devicePixelRatio || 1;
+      canvas.width = prevW;
+      canvas.height = prevH;
+      try {
+        engine.master.disconnect(recDest);
+      } catch {
+        /* not connected */
+      }
+      vstream.getTracks().forEach((t) => t.stop());
+      recRef.current = null;
+      playingRef.current = false;
+      setPlaying(false);
+      cancelActive();
+      stopLoop();
+      syncSeek(posRef.current);
     }
-    vstream.getTracks().forEach((t) => t.stop());
-    recRef.current = null;
-    playingRef.current = false;
-    setPlaying(false);
-    cancelActive();
-    stopLoop();
-    syncSeek(posRef.current);
     if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
     const blob = new Blob(chunks, { type: "video/webm" });
     if (!blob.size) throw new Error("record-failed");
@@ -592,28 +619,53 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
     return url;
   }, [res, rlen, ui, ensureAudio, drawFrame, resetTo, startLoop, cancelActive, stopLoop, syncSeek]);
 
+  const sellingRef = useRef<boolean | null>(null);
+  // Free-first: recording is free until the owner turns selling on; the quota
+  // gate follows /api/pay/status, never a hard-coded lane.
+  const sellingEnabled = useCallback(async () => {
+    if (sellingRef.current !== null) return sellingRef.current;
+    try {
+      const r = await fetch("/api/pay/status", { headers: { "X-Requested-With": "fetch" } });
+      if (!r.ok) {
+        sellingRef.current = false;
+        return false;
+      }
+      const j = await r.json();
+      sellingRef.current = Boolean(j?.keysBound);
+      return sellingRef.current;
+    } catch {
+      sellingRef.current = false;
+      return false;
+    }
+  }, []);
+
   const startExport = useCallback(() => {
     if (exportBusy) return;
-    if (phase !== "success" || !parsedRef.current) {
-      setExportMsg({ kind: "notice", text: ui.exportNeedsFile });
-      return;
-    }
+    // Nothing loaded yet: record the built-in demo piece as a clearly labelled
+    // sample instead of refusing. A sample recording never touches the quota.
+    const sampleRun = phase !== "success" || !parsedRef.current;
     setExportBusy(true);
-    setExportMsg(null);
+    setExportMsg(sampleRun ? { kind: "working", text: ui.exportSampleLoading } : null);
     void (async () => {
       try {
-        const r = await fetch("/api/exports/record", { method: "POST", headers: { "X-Requested-With": "fetch" } });
-        if (r.status === 401) {
-          setExportMsg({ kind: "notice", text: ui.exportNeedsPlan, href: "/pricing/" });
-          return;
+        if (sampleRun) {
+          await loadDemoInto();
+          await waitForCanvas();
         }
-        if (r.status === 429) {
-          setExportMsg({ kind: "notice", text: ui.exportQuotaGone });
-          return;
+        if (!sampleRun && (await sellingEnabled())) {
+          const r = await fetch("/api/exports/record", { method: "POST", headers: { "X-Requested-With": "fetch" } });
+          if (r.status === 401) {
+            setExportMsg({ kind: "notice", text: ui.exportNeedsPlan, href: "/pricing/" });
+            return;
+          }
+          if (r.status === 429) {
+            setExportMsg({ kind: "notice", text: ui.exportQuotaGone });
+            return;
+          }
+          if (!r.ok) throw new Error("quota-failed");
         }
-        if (!r.ok) throw new Error("quota-failed");
-        const url = await recordVideo();
-        setExportMsg({ kind: "done", text: ui.exportSaved, url });
+        const url = await recordVideo(sampleRun ? 6 : undefined);
+        setExportMsg({ kind: "done", text: sampleRun ? ui.exportSampleSaved : ui.exportSaved, url });
       } catch (err) {
         const code = err instanceof Error ? err.message : "";
         setExportMsg({ kind: "error", text: code === "unsupported" ? ui.exportUnsupported : ui.exportFailed });
@@ -621,7 +673,7 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
         setExportBusy(false);
       }
     })();
-  }, [exportBusy, phase, ui, recordVideo]);
+  }, [exportBusy, phase, ui, recordVideo, loadDemoInto, waitForCanvas, sellingEnabled]);
 
   const applyTracks = useCallback((next: TrackState[]) => {
     trackStatesRef.current = next;
@@ -721,45 +773,33 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
     >
       <SiteEvents />
 
-      <div
-        className={`mv-drop${dragOver ? " mv-drop-over" : ""}`}
-        onDragOver={(e) => {
-          e.preventDefault();
-          setDragOver(true);
-        }}
-        onDragLeave={() => setDragOver(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setDragOver(false);
-          const file = e.dataTransfer.files?.[0];
-          if (file) void loadInto(file, false);
-        }}
-      >
-        <div className="mv-drop-text">
-          <strong>{ui.dropTitle}</strong>
-          <p>{phase === "working" ? ui.reading : fileName ? `${ui.loadedFrom}: ${fileName}` : ui.dropSub}</p>
-          {err ? (
-            <p className="mv-err" role="alert">
-              {err}
-            </p>
-          ) : null}
-        </div>
-        <div className="mv-drop-actions">
+      {ready ? (
+        <div
+          className={`mv-filebar${dragOver ? " mv-drop-over" : ""}`}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragOver(true);
+          }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragOver(false);
+            const file = e.dataTransfer.files?.[0];
+            if (file) void loadInto(file, false);
+          }}
+        >
+          <span className="mv-filebar-name">{fileName ? `${ui.loadedFrom}: ${fileName}` : ""}</span>
           <button type="button" className="mv-btn" onClick={onPick}>
             {ui.chooseFile}
           </button>
         </div>
-        <input
-          ref={fileInputRef}
-          type="file"
-          data-tool-input="file"
-          accept=".mid,.midi,audio/midi,audio/x-midi"
-          hidden
-          onChange={onFileChange}
-          aria-hidden="true"
-          tabIndex={-1}
-        />
-      </div>
+      ) : null}
+
+      {ready && err ? (
+        <p className="mv-err mv-err-bar" role="alert">
+          {err}
+        </p>
+      ) : null}
 
       {ready && parsed ? (
         <div className="mv-meta" data-tool-output>
@@ -775,9 +815,104 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
         </div>
       ) : null}
 
-      {ready ? (
-        <div className="mv-stage" ref={stageRef}>
+      <div className={`mv-stage${ready ? "" : " is-empty"}`} ref={stageRef}>
+        {ready ? (
           <canvas ref={canvasRef} data-canvas aria-label={ui.canvasLabel} role="img" />
+        ) : (
+          <div
+            className={`mv-drop mv-drop-fills${dragOver ? " mv-drop-over" : ""}`}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDragOver(true);
+            }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDragOver(false);
+              const file = e.dataTransfer.files?.[0];
+              if (file) void loadInto(file, false);
+            }}
+          >
+            <div className="mv-drop-text">
+              <svg
+                aria-hidden="true"
+                className="mv-drop-icon"
+                width="36"
+                height="36"
+                viewBox="0 0 36 36"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M18 4v16" />
+                <path d="M11 13l7 7 7-7" />
+                <path d="M6 26v3a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3v-3" />
+              </svg>
+              <strong>{ui.dropTitle}</strong>
+              <p>{phase === "working" ? ui.reading : ui.dropSub}</p>
+              {err ? (
+                <p className="mv-err" role="alert">
+                  {err}
+                </p>
+              ) : null}
+            </div>
+            <div className="mv-drop-actions">
+              <button type="button" className="mv-btn" onClick={onPick}>
+                {ui.chooseFile}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <input
+        ref={fileInputRef}
+        type="file"
+        data-tool-input="file"
+        accept=".mid,.midi,audio/midi,audio/x-midi"
+        hidden
+        onChange={onFileChange}
+        aria-hidden="true"
+        tabIndex={-1}
+      />
+
+      {ready && parsed && parsed.tracks.length > 0 ? (
+        <div className="mv-tracks" role="group" aria-label={ui.tracksLabel}>
+          {parsed.tracks.slice(0, 10).map((track) => {
+            const state = trackStates[track.index] ?? { muted: false, solo: false };
+            const name = track.name || `${ui.trackFallback} ${track.index + 1}`;
+            return (
+              <div
+                key={track.index}
+                className={`mv-track${state.muted ? " is-muted" : ""}${state.solo ? " is-solo" : ""}`}
+              >
+                <span className="mv-track-name">{name}</span>
+                <span className="mv-track-notes">
+                  {track.noteCount} {ui.notesUnit}
+                </span>
+                <button
+                  type="button"
+                  className="mv-track-btn"
+                  aria-pressed={state.muted}
+                  aria-label={`${ui.muteLabel} ${name}`}
+                  onClick={() => toggleMute(track.index)}
+                >
+                  {ui.muteLabel}
+                </button>
+                <button
+                  type="button"
+                  className="mv-track-btn"
+                  aria-pressed={state.solo}
+                  aria-label={`${ui.soloLabel} ${name}`}
+                  onClick={() => toggleSolo(track.index)}
+                >
+                  {ui.soloLabel}
+                </button>
+              </div>
+            );
+          })}
         </div>
       ) : null}
 
@@ -843,30 +978,28 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
           />
           <output>{Math.round(Number(volume) * 100)}</output>
         </label>
+        <label className="mv-range mv-range-select" htmlFor="mv-loop">
+          <span className="mv-range-label">{ui.loopLabel}</span>
+          <select
+            id="mv-loop"
+            data-tool-input="loop"
+            value={loop}
+            onChange={(e) => setLoopValue(e.target.value === "on" ? "on" : "off")}
+            disabled={!ready}
+          >
+            <option value="off">{ui.loopOnce}</option>
+            <option value="on">{ui.loopOn}</option>
+          </select>
+        </label>
       </div>
 
-      <details className="mv-more" open={!ready}>
-        <summary>{ui.moreOptions}</summary>
-        <div className="mv-more-grid">
-          <div className="mv-settings">
-            <button type="button" className="mv-demo" data-shipsite-sample data-shipsite-example onClick={loadDemo}>
-              {ui.loadDemo}
-            </button>
-            <label className="mv-field" htmlFor="mv-loop">
-              <span className="mv-field-label">{ui.loopLabel}</span>
-              <select id="mv-loop" data-tool-input="loop" value={loop} onChange={(e) => setLoopValue(e.target.value === "on" ? "on" : "off")}>
-                <option value="off">{ui.loopOnce}</option>
-                <option value="on">{ui.loopOn}</option>
-              </select>
-            </label>
-          </div>
-          {variant === "stage" ? (
-          <div
-            className="mv-export"
-            data-capability="midi-export"
-            data-operation="tool-spec"
-            data-state={!recordSupported ? "unsupported" : exportBusy ? "working" : exportMsg ? (exportMsg.kind === "done" ? "done" : "notice") : "idle"}
-          >
+      {variant === "stage" ? (
+      <div
+        className="mv-export"
+        data-capability="midi-export"
+        data-operation="tool-spec"
+        data-state={exportState}
+      >
             {recordSupported ? (
               <>
                 <label className="mv-field" htmlFor="mv-res">
@@ -886,7 +1019,7 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
                     <option value="60">{ui.length60}</option>
                   </select>
                 </label>
-                <button type="button" className="mv-btn mv-record" onClick={startExport} aria-busy={exportBusy}>
+                <button type="button" className="mv-btn mv-record" data-jtbd-action onClick={startExport} aria-busy={exportBusy}>
                   {ui.recordWebm}
                 </button>
               </>
@@ -894,7 +1027,7 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
               <p className="mv-export-msg">{ui.exportUnsupported}</p>
             )}
             {exportMsg ? (
-              <p className="mv-export-msg" data-tool-output={exportMsg.kind} role="status">
+              <p className="mv-export-msg" data-tool-output data-export-kind={exportMsg.kind} role="status">
                 {exportMsg.text}
                 {exportMsg.href ? (
                   <a className="mv-export-link" href={exportMsg.href}>{ui.seePlans}</a>
@@ -904,15 +1037,16 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
                 ) : null}
               </p>
             ) : null}
-          </div>
-          ) : null}
-        </div>
-      </details>
-
-      <p className="mv-credit">{ui.demoCredit}</p>
-
+      </div>
+      ) : null}
     </section>
 
+    <div className="mv-demo-row">
+      <button type="button" className="mv-demo" data-shipsite-sample data-shipsite-example onClick={loadDemo}>
+        {ui.loadDemo}
+      </button>
+      <p className="mv-credit">{ui.demoCredit}</p>
+    </div>
     </>
   );
 }
