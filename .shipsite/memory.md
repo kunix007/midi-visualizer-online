@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-25 · Owner's domain midivisualizer.com is the site's public origin: lib/site-config.json "domain" and [env.production.vars] NEXT_PUBLIC_SITE_URL both use it; canonical, og:url, sitemap.xml, robots.txt, llms.txt generate under — why: Owner registered midivisualizer.com ("midivisualizer.com已经注册") and asked the SEO rework to bind it; zone already active with Email Routing. Preview stays on its workers.dev and never redirects. (from run_e69543b7-6c0)
 - 2026-12-25 · midivisualizer.com Email Routing is live: MX/SPF/DKIM added on the zone, forwarding rule hello@midivisualizer.com → arthurlee2008@gmail.com (destination pre-verified 2026-10-30, no new confirmation email due). — why: Support contact email hello@ must actually receive mail (P14); zone had zero DNS records before, so no existing mail service was replaced. (from run_801d44f4-072)
 - 2026-12-24 · Free-first launch: no sign-in or checkout UI anywhere; the plan's declared auth/pay /api routes stay implemented in worker.mjs and answer not-connected until the owner adds GOOGLE_*/PAYMENT_* keys (check_site_setup S1). — why: The site sells nothing yet (owner has added no keys, no products exist) and QA requires no checkout control when payment keys are absent; keep the routes wired so selling and sign-in turn on when the keys land. (from run_3546521e-808)
 

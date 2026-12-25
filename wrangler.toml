@@ -69,7 +69,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-bb343892-adb-midi-visualizer.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://midivisualizer.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_bb343892-adb"
 
