@@ -2,7 +2,7 @@
   "title": "MIDI Visualizer Online – Free Falling Piano Notes in Your Browser",
   "description": "Drop in a MIDI file and watch falling piano notes play in sync in your browser. Free, no sign-up. Keyboard, spectrum, speed and track controls included.",
   "brandName": "MIDI Visualizer Online",
-  "domain": "midi-visualizer-online.shipsite-preview.dev",
+  "domain": "midivisualizer.com",
   "language": "en",
   "locales": [],
   "routes": [
