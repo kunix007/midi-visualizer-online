@@ -807,6 +807,10 @@
     "reviewPricing": true
   },
   "analyticsTags": {
-    "ga4": "G-HSCCC75N2V"
+    "ga4": "G-HSCCC75N2V",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "midivisualizer.com"
+    }
   }
 }

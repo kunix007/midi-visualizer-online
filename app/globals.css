@@ -60,7 +60,7 @@
   --text-faint: #9d968e;
 
   --line: #3a4d78;
-  --control-line: #3a4d78;
+  --control-line: #667aa6;
   --control-line-strong: #7b8db3;
 
   --accent: #e8c56b;
@@ -894,8 +894,25 @@ button {
   margin: 0;
 }
 
+/* The export panel's one primary action: solid accent fill, and sized as the
+   panel's main control (a 148px button in a 1200px panel read as a stray). */
 .mv-record {
   white-space: nowrap;
+  min-inline-size: 168px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.mv-record:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.mv-record:active:not(:disabled) {
+  background: var(--accent-active);
+  border-color: var(--accent-active);
 }
 
 .mv-record:disabled {
@@ -1114,6 +1131,13 @@ button {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+/* One section rhythm with the home page (.ss-section): the room above each
+   section's content is --ss-section (74px at desktop). .mv-page's 26px flex
+   gap leaves the section half of it on each side. */
+.mv-page > section {
+  padding-block: calc((var(--ss-section) - 26px) / 2);
 }
 
 .mv-page-lede {
