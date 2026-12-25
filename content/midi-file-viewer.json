@@ -85,6 +85,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "MIDI File Viewer Online",
+        "dateModified": "2026-12-25",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any modern web browser",
         "description": "Open any MIDI file online and read its tempo, key, duration and track count in your browser. No upload, no sign-up.",

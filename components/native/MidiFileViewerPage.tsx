@@ -71,6 +71,10 @@ export default function MidiFileViewerPage() {
           }
         />
       </main>
+      <p className="mv-updated ss-container">
+        {ui.updatedLabel}{" "}
+        <time dateTime="2026-12-25">25 December 2026</time>
+      </p>
       <SiteFooter config={siteConfig} />
     </>
   );
