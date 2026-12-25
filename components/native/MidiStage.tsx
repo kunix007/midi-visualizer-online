@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { parseMidi, MidiParseError, formatDuration, formatTempo, type MidiParseResult } from "@/lib/midi";
 import { SiteEvents } from "@/components/SiteEvents";
+import { sen } from "@/lib/sen";
 import type { UiStrings } from "@/lib/ui-strings";
 
 type Phase = "idle" | "working" | "success" | "error";
@@ -1035,7 +1036,14 @@ export default function MidiStage({ ui, variant = "stage" }: { ui: UiStrings; va
                   <a className="mv-export-link" href={exportMsg.href}>{ui.seePlans}</a>
                 ) : null}
                 {exportMsg.url ? (
-                  <a className="mv-export-link" href={exportMsg.url} download="midi-visualizer.webm">{ui.downloadWebm}</a>
+                  <a
+                    className="mv-export-link"
+                    href={exportMsg.url}
+                    download="midi-visualizer.webm"
+                    onClick={() => sen("export", { format: "webm" })}
+                  >
+                    {ui.downloadWebm}
+                  </a>
                 ) : null}
               </p>
             ) : null}

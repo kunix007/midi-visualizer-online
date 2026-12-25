@@ -24,6 +24,11 @@
       "id": "no-tracking",
       "title": "No advertising or tracking cookies",
       "body": "This site runs no advertising network and no cross-site trackers, so there are no third-party advertising cookies to opt out of."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-affiliation",
+      "body": "MIDI Visualizer Online is an independent site. It is not affiliated with BitMidi, Miditor or any MIDI library, and no product named on this site endorses it."
     }
   ],
   "schema": {

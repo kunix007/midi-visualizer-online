@@ -93,6 +93,8 @@
       {
         "@type": "SoftwareApplication",
         "name": "MIDI Visualizer Online",
+        "dateModified": "2026-12-25",
+        "datePublished": "2026-12-24",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any modern web browser",
         "description": "Drop in a MIDI file and watch falling piano notes play in your browser, free and with no sign-up. Paid plans record the animation to a WebM video.",

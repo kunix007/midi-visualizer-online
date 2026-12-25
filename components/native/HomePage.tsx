@@ -58,12 +58,15 @@ export default function HomePage() {
           title="See a MIDI file play"
           line="Nothing to install and nothing to sign up for: the visualizer runs on this page and your file stays on your device."
           action={
-            <a className="mv-primary mv-closing-cta" href="#tool">
+            <a className="mv-primary" href="#tool">
               {ui.backToTool}
             </a>
           }
         />
       </main>
+      <p className="mv-updated ss-container">
+        {ui.updatedLabel} <time dateTime="2026-12-25">25 December 2026</time>
+      </p>
       <SiteFooter config={siteConfig} />
     </>
   );

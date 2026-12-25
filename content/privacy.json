@@ -6,7 +6,7 @@
   "ctas": [],
   "sections": [
     {
-      "id": "your-files",
+      "id": "files",
       "title": "Your Files",
       "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the file's size and duration) to keep the free tool honest, and the summary holds no file name and cannot be linked back to you. Your MIDI file itself is parsed, played and exported entirely in your browser and never leaves your device."
     },

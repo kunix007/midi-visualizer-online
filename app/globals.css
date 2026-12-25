@@ -389,8 +389,7 @@ button {
 /* buttons: one flat fill each, no gradient, no shadow */
 
 .mv-btn,
-.mv-primary,
-.mv-closing-cta {
+.mv-primary {
   border-radius: var(--radius-control);
   min-height: 48px;
   padding: 0 18px;
@@ -419,8 +418,7 @@ button {
   cursor: not-allowed;
 }
 
-.mv-primary,
-.mv-closing-cta {
+.mv-primary {
   background: var(--accent);
   color: var(--on-accent);
   border: 2px solid var(--accent);
@@ -436,14 +434,25 @@ button {
   min-width: 200px;
 }
 
-.mv-primary:hover:not([aria-disabled="true"]),
-.mv-closing-cta:hover {
+.mv-primary:hover:not([aria-disabled="true"]) {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
 }
 
-.mv-primary:active:not([aria-disabled="true"]),
-.mv-closing-cta:active {
+/* the legal pages' quiet close: a plain link back to the tool, its text on the
+   page's shared left edge like every other block */
+.mv-closing-cta {
+  color: var(--secondary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mv-closing-cta:hover {
+  color: var(--text);
+}
+
+.mv-primary:active:not([aria-disabled="true"]) {
   background: var(--accent-active);
   border-color: var(--accent-active);
 }
@@ -1190,6 +1199,12 @@ button {
   font-size: 14px;
 }
 
+.mv-updated {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 14px;
+}
+
 .mv-legal section {
   display: flex;
   flex-direction: column;
@@ -1317,6 +1332,13 @@ button {
   font-weight: 400;
   color: var(--text-muted);
   white-space: nowrap;
+}
+
+/* keep the row-label column wide enough for its own words; the plan columns
+   scroll sideways inside .mv-table-wrap on a narrow screen */
+.mv-table thead th:first-child,
+.mv-table tbody th {
+  min-width: 10rem;
 }
 
 @media (max-width: 900px) {
