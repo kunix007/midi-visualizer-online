@@ -809,6 +809,7 @@
   },
   "analyticsTags": {
     "ga4": "G-HSCCC75N2V",
+    "clarity": "zynxxlekls",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "midivisualizer.com"
